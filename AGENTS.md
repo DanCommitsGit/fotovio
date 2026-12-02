@@ -27,10 +27,20 @@ npm run test:e2e
 
 ## Commits
 
-Conventional Commits. Write each subject so that "This commit will" followed by the text after the type prefix is a true sentence. Subjects of `feat` and `fix` commits appear in release notes, so describe what the user sees, in the app's own words.
+Conventional Commits. Write each subject so that "This commit will" followed by the text after the type prefix is a true sentence. For `feat` and `fix` commits, describe what the user sees, in the app's own words.
 
 ## Traps
 
 - `sharp`, `heic-decode` and `ffmpeg-static` must stay external in `vite.main.config.mts`. Bundling them breaks their native binaries.
 - In the packaged app, `ffmpeg-static` returns a path inside `app.asar`. Replace `app.asar` with `app.asar.unpacked` before spawning it.
 - npm 11 blocks install scripts that are not listed in `allowScripts`. Electron's binary is downloaded by such a script.
+
+## Where information goes
+
+- `README.md` says what Fotovio is and how to start using it.
+- `CONTRIBUTING.md` says how to change Fotovio and how a release is made.
+- `ARCHITECTURE.md` says how the pieces fit together. Update it when a boundary, or a rule that holds everywhere, changes.
+- `DESIGN.md` holds the UI direction.
+- `docs/decisions/` records why a hard-to-reverse choice was made, one file per choice.
+- `docs/` holds user documentation, split into tutorials, how-to guides, reference and explanation.
+- Open work goes in GitHub issues.
