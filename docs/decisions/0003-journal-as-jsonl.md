@@ -2,7 +2,7 @@
 
 ## Context
 
-Fotovio has to know where each file came from, so that Restore works, and what was in progress when it last stopped, so that a crash during a move leaves nothing unaccounted for. A database would add a dependency and a native module for a log that is only ever appended to.
+Fotovio has to know where each file came from, so that Restore works, and what was in progress when it last stopped, so that a move interrupted by a crash is closed as done or failed at the next start.
 
 ## Decision
 
@@ -12,5 +12,5 @@ Every move is recorded in `journal.jsonl` in the app's data folder, one JSON obj
 
 - Appending a line is cheap, and a line cut short by a crash is ignored when the file is read.
 - The file only grows. Reading it scans every line.
-- The file is readable and editable by hand.
+- Each line can be read in a text editor.
 - Undo history is kept in memory, so Undo only reaches moves made since Fotovio was opened.

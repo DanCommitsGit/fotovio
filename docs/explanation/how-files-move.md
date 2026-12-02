@@ -6,7 +6,7 @@ Every keep, trash, restore and undo is a file move, and every move follows the s
 
 On the same drive, Fotovio renames the file into place, which is instant and keeps its contents untouched.
 
-Across drives, a rename is not possible. This happens when a saved or trash folder is on a different drive from the source folder. Fotovio copies the file, checks that the copy has the same size as the original, and only then removes the original. If the sizes differ, it removes the copy and reports an error, and the original stays where it was. The original is removed only after that check passes.
+Across drives, a rename is not possible. This happens when a saved or trash folder is on a different drive from the source folder. Fotovio copies the file, checks that the copy has the same size as the original, and only then removes the original. If the sizes differ, it removes the copy and reports an error, and the original stays where it was.
 
 ## Names never clash
 

@@ -4,14 +4,14 @@ Read `ARCHITECTURE.md` before changing code and `DESIGN.md` before changing UI.
 
 ## Rules
 
-- Fotovio never deletes a user's file. Every move goes through `fileMover` and is recorded by `journal`. Do not call `fs.rm`, `fs.unlink` or `shell.trashItem` on user files anywhere else. `fileMover` may remove the original only after a cross-drive copy has been verified.
+- Fotovio never deletes a user's file. Every move goes through `fileMover` and is recorded by `journal`. Do not call `fs.rm` or `fs.unlink` on user files outside `fileMover`, or `shell.trashItem` outside `systemTrash`. `fileMover` may remove the original only after a cross-drive copy has been verified.
 - The renderer never touches the file system. New main-process abilities are added to `FotovioApi` in `src/shared/ipc-contract.ts`, the preload bridge and `src/main/ipc.ts` together.
 - The media protocol only serves files inside the source folder or a bucket folder. Keep that check when changing `src/main/protocol.ts`.
 - Each file holds one responsibility. Entry points (`src/main/index.ts`, `src/renderer/main.tsx`) only wire things together. Helpers that work on plain values (strings, numbers, paths, times) go in `src/shared/` or `src/renderer/lib/`, not next to their first caller.
 - Use descriptive names. No abbreviations such as `idx`, `cfg` or `fmt`, including in callbacks.
 - Comments explain the code to the next reader. Do not write comments that justify a change or address a person.
 - UI text is the shortest thing that tells the user what is true or what to do.
-- Do not add npm dependencies without the maintainer's approval. New install scripts must also be approved in `allowScripts` in `package.json`.
+- Do not add npm dependencies without the repository owner's approval. New install scripts must also be approved in `allowScripts` in `package.json`.
 - Do not turn off lint rules, skip tests or loosen types to make a check pass.
 
 ## Checks

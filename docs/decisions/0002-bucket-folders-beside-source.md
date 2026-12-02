@@ -2,7 +2,7 @@
 
 ## Context
 
-Sorted files need somewhere to go. Moving them into subfolders of the source folder would mix sorted and unsorted files, and would make the source folder grow while it is being scanned. A fixed folder in the user's profile would put the files far from where they came from, often on another drive.
+Sorted files need somewhere to go. Moving them into subfolders of the source folder would mix sorted and unsorted files, and would mix sorted and unsorted files in one folder. A fixed folder in the user's profile would put the files far from where they came from, on another drive.
 
 ## Decision
 
@@ -10,7 +10,7 @@ By default, Fotovio Saved and Fotovio Trash are created as siblings of the sourc
 
 ## Consequences
 
-- On the same drive, a move is a rename, which is instant and needs no extra space.
+- By default the buckets share the source's drive, so a move is a rename: instant, with no extra space.
 - Sorted files stay near their origin and are easy to find in File Explorer.
 - Moving a file between drives needs a copy, which is slower. See [How files move](../explanation/how-files-move.md).
-- Keeping relative paths lets Restore and name clashes work per subfolder.
+- Keeping relative paths means files from different subfolders with the same name don't clash in the bucket.
