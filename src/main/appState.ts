@@ -15,7 +15,7 @@ class AppState {
   async initialize(userDataDir: string): Promise<void> {
     this.settingsStore = new SettingsStore(userDataDir);
     this.journal = new Journal(userDataDir);
-    this.cacheDir = path.join(userDataDir, 'cache');
+    this.cacheDir = path.join(userDataDir, 'media-cache');
     this.currentSettings = await this.settingsStore.load();
   }
 

@@ -71,7 +71,7 @@ The renderer loads media from the `fotovio-media://` scheme, never from `file://
 
 The handler only serves files inside the current source folder or a bucket folder. Anything else gets a 403.
 
-Thumbnails and previews are cached in the user data folder under `cache/`, keyed by path, size and modification time.
+Thumbnails and previews are cached in the user data folder under `media-cache/`, keyed by path, size and modification time.
 
 ## Renderer
 

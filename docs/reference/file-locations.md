@@ -21,6 +21,6 @@ Fotovio keeps its data in `%APPDATA%\Fotovio`.
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
 | `settings.json` | Your [settings](settings.md), as JSON.                                                                       |
 | `journal.jsonl` | A record of every move, one JSON object per line. See [How files move](../explanation/how-files-move.md).    |
-| `cache\`        | Thumbnails in `thumbs`, JPEG previews of HEIC photos in `heic`, and playable copies of videos in `previews`. |
+| `media-cache\`  | Thumbnails in `thumbs`, JPEG previews of HEIC photos in `heic`, and playable copies of videos in `previews`. |
 
-Deleting `cache` is safe. Fotovio makes the files again when it needs them. Deleting `settings.json` resets every setting. Deleting `journal.jsonl` removes the record of where files came from, so Restore then sends files without a record to the top level of the source folder.
+Deleting `media-cache` is safe. Fotovio makes the files again when it needs them. Deleting `settings.json` resets every setting. Deleting `journal.jsonl` removes the record of where files came from, so Restore then sends files without a record to the top level of the source folder.
