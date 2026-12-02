@@ -4,6 +4,7 @@ import { appState } from './appState';
 import { applyContentSecurityPolicy } from './contentSecurityPolicy';
 import { registerIpcHandlers } from './ipc';
 import { registerMediaProtocol, registerMediaScheme } from './protocol';
+import { startAutoUpdates } from './updater';
 import { createMainWindow } from './window';
 
 // Windows installer events create or remove shortcuts, then the app exits.
@@ -13,6 +14,10 @@ if (started) {
 
 registerMediaScheme();
 
+if (process.env.FOTOVIO_USER_DATA_DIR) {
+  app.setPath('userData', process.env.FOTOVIO_USER_DATA_DIR);
+}
+
 app.whenReady().then(async () => {
   await appState.initialize(app.getPath('userData'));
   await appState.journal.reconcile();
@@ -20,6 +25,7 @@ app.whenReady().then(async () => {
   registerMediaProtocol();
   registerIpcHandlers();
   createMainWindow();
+  startAutoUpdates();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
