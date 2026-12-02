@@ -1,11 +1,17 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { ImageEdits } from '../../shared/ipc-contract';
 import { applyImageEdits } from './imageEditor';
 import { writeTwoColourJpeg } from './mediaFixtures';
+import { moveFile } from './fileMover';
 import { makeTempFolder } from './testFolders';
+
+// No HEIC encoder is available, so decoding is replaced by a JPEG read.
+vi.mock('./heic', () => ({
+  openHeic: async (filePath: string) => sharp(filePath),
+}));
 
 const noEdits: ImageEdits = {
   rotateDegrees: 0,
@@ -110,5 +116,35 @@ describe('applyImageEdits', () => {
       ),
     ).rejects.toThrow();
     await fs.access(photo);
+  });
+
+  it('saves a HEIC photo as a jpg and moves the original into the trash', async () => {
+    const folder = await makeTempFolder();
+    const trash = path.join(folder, 'trash');
+    const heicPath = path.join(folder, 'photo.heic');
+    await writeTwoColourJpeg(heicPath, 40, 20);
+    const modes: (string | undefined)[] = [];
+
+    const result = await applyImageEdits(
+      heicPath,
+      { ...noEdits, rotateDegrees: 90 },
+      async (filePath, mode) => {
+        modes.push(mode);
+        const target = path.join(trash, path.basename(filePath));
+        return mode === 'move'
+          ? moveFile(filePath, target)
+          : (await fs.mkdir(trash),
+            await fs.copyFile(filePath, target),
+            target);
+      },
+    );
+
+    expect(modes).toEqual(['move']);
+    expect(result.newPath).toBe(path.join(folder, 'photo.jpg'));
+    expect((await sharp(result.newPath).metadata()).width).toBe(20);
+    expect(result.backupPath).toBe(path.join(trash, 'photo.heic'));
+    await fs.access(result.backupPath);
+    await expect(fs.access(heicPath)).rejects.toThrow();
+    expect(await fs.readdir(trash)).toEqual(['photo.heic']);
   });
 });

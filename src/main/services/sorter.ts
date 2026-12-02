@@ -93,17 +93,22 @@ export function isInSourceFolder(
   );
 }
 
-/** Copies a file into the trash bucket before an edit overwrites it. */
+/**
+ * Copies a file into the trash bucket before an edit overwrites it, or moves
+ * it there when the edit replaces it with a file of another name.
+ */
 export async function backupToTrash(
   journal: Journal,
   buckets: BucketPaths,
   filePath: string,
+  mode: 'copy' | 'move' = 'copy',
 ): Promise<string> {
   const moveRecord = await journal.record(
     'edit-backup',
     filePath,
     bucketDestination(filePath, buckets, buckets.trash),
-    (target) => copyFile(filePath, target),
+    (target) =>
+      mode === 'move' ? moveFile(filePath, target) : copyFile(filePath, target),
   );
   return moveRecord.toPath;
 }

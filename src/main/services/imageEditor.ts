@@ -74,32 +74,33 @@ async function render(
 /**
  * Writes the edited photo over the original after `backup` has copied the
  * original into the app trash. `backup` returns the backup's path. A HEIC
- * photo is saved as a `.jpg` beside it and the HEIC original is moved into the
- * folder that holds the backup.
+ * photo is saved as a `.jpg` beside it, and `backup` then moves the HEIC
+ * original into the trash instead of copying it.
  */
 export async function applyImageEdits(
   mediaPath: string,
   edits: ImageEdits,
-  backup: (filePath: string) => Promise<string>,
+  backup: (filePath: string, mode?: 'copy' | 'move') => Promise<string>,
 ): Promise<EditResult> {
-  const backupPath = await backup(mediaPath);
   const { dir, name, ext } = path.parse(mediaPath);
+  const isHeicInput = isHeic(mediaPath);
   const temporaryPath = path.join(
     dir,
-    `${name}.fotovio-edit${isHeic(mediaPath) ? '.jpg' : ext}`,
+    `${name}.fotovio-edit${isHeicInput ? '.jpg' : ext}`,
   );
   try {
-    await render(mediaPath, edits, temporaryPath);
-    if (!isHeic(mediaPath)) {
-      await fs.rename(temporaryPath, mediaPath);
-      return { newPath: mediaPath, backupPath };
+    if (isHeicInput) {
+      await render(mediaPath, edits, temporaryPath);
+      const newPath = await moveFile(
+        temporaryPath,
+        path.join(dir, `${name}.jpg`),
+      );
+      return { newPath, backupPath: await backup(mediaPath, 'move') };
     }
-    const newPath = await moveFile(
-      temporaryPath,
-      path.join(dir, `${name}.jpg`),
-    );
-    await moveFile(mediaPath, backupPath);
-    return { newPath, backupPath };
+    const backupPath = await backup(mediaPath, 'copy');
+    await render(mediaPath, edits, temporaryPath);
+    await fs.rename(temporaryPath, mediaPath);
+    return { newPath: mediaPath, backupPath };
   } catch (error) {
     await fs.rm(temporaryPath, { force: true });
     throw error;

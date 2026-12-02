@@ -123,8 +123,8 @@ export function registerIpcHandlers(): void {
       ),
   );
 
-  const backupBeforeEdit = (filePath: string) =>
-    backupToTrash(appState.journal, appState.requireBuckets(), filePath);
+  const backupBeforeEdit = (filePath: string, mode?: 'copy' | 'move') =>
+    backupToTrash(appState.journal, appState.requireBuckets(), filePath, mode);
   ipcMain.handle(
     IpcChannel.editingApplyImageEdits,
     (_event, filePath: unknown, edits: ImageEdits) => {
