@@ -1,0 +1,86 @@
+# Architecture
+
+Fotovio is an Electron app built with Electron Forge, Vite, React and Tailwind CSS. It sorts the photos and videos in one folder into three buckets: the source folder, a saved folder and an app trash folder. Fotovio never deletes a file. Files leave the app trash only when the user sends them to the operating system's trash.
+
+## Processes
+
+| Process | Code | Can do |
+|---|---|---|
+| Main | `src/main/` | All file system work, image and video processing, settings, updates |
+| Preload | `src/preload/` | Exposes `window.fotovio`, a typed bridge to the main process |
+| Renderer | `src/renderer/` | React UI. No Node.js access |
+| Shared | `src/shared/` | Types, IPC channel names, media extensions and setting defaults used by every process |
+
+The renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true` and web security on. It reaches the main process only through `window.fotovio`, whose shape is the `FotovioApi` type in `src/shared/ipc-contract.ts`.
+
+## Main process
+
+`src/main/index.ts` only wires the pieces together. Each service in `src/main/services/` owns one job:
+
+| Service | Job |
+|---|---|
+| `buckets` | Works out the saved and trash folders for a source folder |
+| `mediaScanner` | Lists photos and videos in the source folder, skipping the bucket folders |
+| `fileMover` | Moves a file without ever deleting it, with a collision-safe name |
+| `journal` | Records every move on disk so moves can be undone and restored after a crash |
+| `settingsStore` | Reads, validates and writes settings |
+| `systemTrash` | Sends files from the app trash to the operating system's trash |
+| `thumbnails` | Makes and caches grid thumbnails |
+| `heic` | Decodes HEIC and HEIF photos into JPEG previews |
+| `imageEditor` | Applies rotate, flip, crop and colour adjustments with sharp |
+| `videoEditor` | Trims videos and makes H.264 previews of videos Chromium cannot play, with ffmpeg |
+
+`src/main/ipc.ts` registers one `ipcMain.handle` per channel in the contract. `src/main/protocol.ts` serves media to the renderer. `src/main/updater.ts` runs automatic updates.
+
+## Buckets
+
+For a source folder `Photos`, the default buckets are the sibling folders `Fotovio Saved` and `Fotovio Trash` next to it. If the source folder is a drive root, the buckets go inside it. Either bucket can be set to any folder in settings. The scanner always skips both bucket folders.
+
+A file moved to a bucket keeps its path relative to the source folder, so `Photos/2024/a.jpg` goes to `Fotovio Saved/2024/a.jpg`.
+
+## Moving files safely
+
+These rules hold everywhere a file moves:
+
+1. A file is moved with `rename`. If that fails because the destination is on another drive, it is copied, the copy's size is checked against the original, and only then is the original removed.
+2. A move never overwrites an existing file. A clash becomes `name (1).ext`, `name (2).ext` and so on.
+3. Before a move, the journal appends a `pending` entry. After the move, it appends a `done` entry for the same id. On startup, any `pending` entry without a `done` entry is checked against the disk and closed as `done` or `failed`.
+4. Undo and restore move a file back to the `from` path in its journal entry, using rule 2 if that path is taken.
+
+The journal is `journal.jsonl` in the app's user data folder, one JSON object per line.
+
+## Editing
+
+Edits overwrite the original file. Before writing, the original is copied into the app trash and the copy is journalled as an `edit-backup`, so the user can restore it from the trash view. The edited file is written to a temporary file in the same folder and then renamed over the original.
+
+Image edits keep the original's metadata. A HEIC photo cannot be written back as HEIC on Windows, so an edited HEIC photo is saved as a `.jpg` with the same name and the HEIC original goes to the app trash.
+
+Video trimming re-encodes the video with ffmpeg so the cut is frame-accurate. It supports `.mp4`, `.m4v` and `.mov`.
+
+## Media protocol
+
+The renderer loads media from the `fotovio-media://` scheme, never from `file://`. The handler in `src/main/protocol.ts` serves:
+
+| URL | Response |
+|---|---|
+| `fotovio-media://original/<encoded path>` | The file itself, with range requests for video seeking. HEIC is served as a JPEG preview |
+| `fotovio-media://thumb/<encoded path>` | A cached thumbnail |
+| `fotovio-media://preview/<encoded path>` | A cached H.264 copy of a video Chromium cannot play |
+
+The handler only serves files inside the current source folder or a bucket folder. Anything else gets a 403.
+
+Thumbnails and previews are cached in the user data folder under `cache/`, keyed by path, size and modification time.
+
+## Renderer
+
+`src/renderer/main.tsx` mounts `App`. Code is grouped by feature under `src/renderer/features/`: `library` (grid), `viewer` (large view and filmstrip), `buckets` (saved and trash views), `settings`, `editor` and `hotkeys`. Components used by more than one feature live in `src/renderer/components/`. `src/renderer/lib/` holds helpers that work on plain values.
+
+App state lives in React context with reducers. There is no external state library.
+
+## Updates and releases
+
+Releases are built by GitHub Actions when a `v*` tag is pushed and published to GitHub Releases with Forge's GitHub publisher. The packaged app checks `update.electronjs.org` through `update-electron-app`. Only Windows installers are built.
+
+## Native dependencies
+
+`sharp`, `heic-decode` and `ffmpeg-static` are left out of the Vite bundle and shipped in the packaged app's `node_modules`. `ffmpeg.exe` and sharp's native files are unpacked from the app archive so they can run.
