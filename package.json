@@ -1,11 +1,12 @@
 {
   "name": "fotovio",
-  "productName": "fotovio",
+  "productName": "Fotovio",
   "version": "1.0.0",
   "private": true,
-  "description": "My Electron application description",
+  "description": "Sort photos and videos into keep and trash, without deleting anything.",
   "keywords": [],
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
+  "repository": "github:DanCommitsGit/fotovio",
   "author": {
     "name": "DanCommitsGit",
     "email": "61391827+DanCommitsGit@users.noreply.github.com"
@@ -18,7 +19,9 @@
     "release": "electron-forge release",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt --write",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@electron-forge/cli": "^8.0.1",

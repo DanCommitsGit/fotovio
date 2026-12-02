@@ -27,18 +27,18 @@ Fotovio is a fast, keyboard-first sorting tool. The media is the focus and the c
 
 Every action has a key, and every key can be changed in settings.
 
-| Action | Default key |
-|---|---|
-| Previous / next item | ← / → |
-| Row up / down in the grid | ↑ / ↓ |
-| Keep | Enter |
-| Move to app trash | Delete |
-| Undo | Ctrl+Z |
-| Open large view | Space |
-| Back to grid | Esc |
-| Edit | E |
-| Fullscreen | F |
-| Show photos / videos / all | 1 / 2 / 3 |
+| Action                     | Default key |
+| -------------------------- | ----------- |
+| Previous / next item       | ← / →       |
+| Row up / down in the grid  | ↑ / ↓       |
+| Keep                       | Enter       |
+| Move to app trash          | Delete      |
+| Undo                       | Ctrl+Z      |
+| Open large view            | Space       |
+| Back to grid               | Esc         |
+| Edit                       | E           |
+| Fullscreen                 | F           |
+| Show photos / videos / all | 1 / 2 / 3   |
 
 ## Avoid
 

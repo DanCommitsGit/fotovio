@@ -4,12 +4,12 @@ Fotovio is an Electron app built with Electron Forge, Vite, React and Tailwind C
 
 ## Processes
 
-| Process | Code | Can do |
-|---|---|---|
-| Main | `src/main/` | All file system work, image and video processing, settings, updates |
-| Preload | `src/preload/` | Exposes `window.fotovio`, a typed bridge to the main process |
-| Renderer | `src/renderer/` | React UI. No Node.js access |
-| Shared | `src/shared/` | Types, IPC channel names, media extensions and setting defaults used by every process |
+| Process  | Code            | Can do                                                                                |
+| -------- | --------------- | ------------------------------------------------------------------------------------- |
+| Main     | `src/main/`     | All file system work, image and video processing, settings, updates                   |
+| Preload  | `src/preload/`  | Exposes `window.fotovio`, a typed bridge to the main process                          |
+| Renderer | `src/renderer/` | React UI. No Node.js access                                                           |
+| Shared   | `src/shared/`   | Types, IPC channel names, media extensions and setting defaults used by every process |
 
 The renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true` and web security on. It reaches the main process only through `window.fotovio`, whose shape is the `FotovioApi` type in `src/shared/ipc-contract.ts`.
 
@@ -17,18 +17,18 @@ The renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sand
 
 `src/main/index.ts` only wires the pieces together. Each service in `src/main/services/` owns one job:
 
-| Service | Job |
-|---|---|
-| `buckets` | Works out the saved and trash folders for a source folder |
-| `mediaScanner` | Lists photos and videos in the source folder, skipping the bucket folders |
-| `fileMover` | Moves a file without ever deleting it, with a collision-safe name |
-| `journal` | Records every move on disk so moves can be undone and restored after a crash |
-| `settingsStore` | Reads, validates and writes settings |
-| `systemTrash` | Sends files from the app trash to the operating system's trash |
-| `thumbnails` | Makes and caches grid thumbnails |
-| `heic` | Decodes HEIC and HEIF photos into JPEG previews |
-| `imageEditor` | Applies rotate, flip, crop and colour adjustments with sharp |
-| `videoEditor` | Trims videos and makes H.264 previews of videos Chromium cannot play, with ffmpeg |
+| Service         | Job                                                                               |
+| --------------- | --------------------------------------------------------------------------------- |
+| `buckets`       | Works out the saved and trash folders for a source folder                         |
+| `mediaScanner`  | Lists photos and videos in the source folder, skipping the bucket folders         |
+| `fileMover`     | Moves a file without ever deleting it, with a collision-safe name                 |
+| `journal`       | Records every move on disk so moves can be undone and restored after a crash      |
+| `settingsStore` | Reads, validates and writes settings                                              |
+| `systemTrash`   | Sends files from the app trash to the operating system's trash                    |
+| `thumbnails`    | Makes and caches grid thumbnails                                                  |
+| `heic`          | Decodes HEIC and HEIF photos into JPEG previews                                   |
+| `imageEditor`   | Applies rotate, flip, crop and colour adjustments with sharp                      |
+| `videoEditor`   | Trims videos and makes H.264 previews of videos Chromium cannot play, with ffmpeg |
 
 `src/main/ipc.ts` registers one `ipcMain.handle` per channel in the contract. `src/main/protocol.ts` serves media to the renderer. `src/main/updater.ts` runs automatic updates.
 
@@ -61,11 +61,11 @@ Video trimming re-encodes the video with ffmpeg so the cut is frame-accurate. It
 
 The renderer loads media from the `fotovio-media://` scheme, never from `file://`. The handler in `src/main/protocol.ts` serves:
 
-| URL | Response |
-|---|---|
+| URL                                       | Response                                                                                 |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `fotovio-media://original/<encoded path>` | The file itself, with range requests for video seeking. HEIC is served as a JPEG preview |
-| `fotovio-media://thumb/<encoded path>` | A cached thumbnail |
-| `fotovio-media://preview/<encoded path>` | A cached H.264 copy of a video Chromium cannot play |
+| `fotovio-media://thumb/<encoded path>`    | A cached thumbnail                                                                       |
+| `fotovio-media://preview/<encoded path>`  | A cached H.264 copy of a video Chromium cannot play                                      |
 
 The handler only serves files inside the current source folder or a bucket folder. Anything else gets a 403.
 
