@@ -21,3 +21,20 @@ body {
     sans-serif;
   @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
 }
+
+@theme {
+  --animate-slide-right: slide-right 200ms ease-out forwards;
+  --animate-slide-left: slide-left 200ms ease-out forwards;
+
+  @keyframes slide-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes slide-left {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
