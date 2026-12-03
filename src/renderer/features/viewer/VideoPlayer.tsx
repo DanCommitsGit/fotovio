@@ -3,6 +3,7 @@ import type { MediaItem } from '../../../shared/ipc-contract';
 import { mediaUrl } from '../../../shared/media-url';
 import { errorMessage } from '../../lib/format';
 import { useActions, useSettings } from '../../state/AppContext';
+import { setCurrentVideo } from './videoPlayback';
 
 type PlaybackState = 'original' | 'preparing' | 'preview' | 'failed';
 
@@ -46,6 +47,10 @@ export function VideoPlayer({ item }: { item: MediaItem }) {
           ? previewUrl
           : mediaUrl('original', item.path)
       }
+      ref={(video) => {
+        setCurrentVideo(video);
+        return () => setCurrentVideo(null);
+      }}
       aria-label={item.name}
       controls
       autoPlay={autoplayVideos}

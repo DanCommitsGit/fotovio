@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { actionForKeyEvent, type HotkeyAction } from '../../../shared/hotkeys';
+import { isCurrentVideo } from '../viewer/videoPlayback';
 import { useActions, useAppState } from '../../state/AppContext';
 
 /** Actions that must not fire again while the key is held down. */
@@ -45,12 +46,12 @@ export function useHotkeys() {
         event.preventDefault();
         return;
       }
-      // Space plays and pauses a focused video, so it only opens the large view from the grid.
-      if (action === 'openLarge' && state.largeViewOpen) return;
+      // A focused video already plays and pauses on Space.
+      if (action === 'openLarge' && isCurrentVideo(event.target)) return;
       event.preventDefault();
       actions.runHotkey(action);
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [actions, hotkeys, blocked, state.largeViewOpen]);
+  }, [actions, hotkeys, blocked]);
 }

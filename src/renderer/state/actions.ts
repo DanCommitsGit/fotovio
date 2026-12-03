@@ -4,6 +4,7 @@ import type { Settings } from '../../shared/settings';
 import { errorMessage } from '../lib/format';
 import { pathAfterRemoval, pathAtOffset } from '../lib/library';
 import { animationsEnabled } from '../lib/motion';
+import { toggleCurrentVideoPlayback } from '../features/viewer/videoPlayback';
 import {
   getBucketList,
   getBucketSelectedPath,
@@ -259,6 +260,7 @@ export function createActions(
       case 'undo':
         return void undo();
       case 'openLarge':
+        if (state.largeViewOpen) return toggleCurrentVideoPlayback();
         if (state.tab === 'library' && getSelectedItem(state)) {
           dispatch({ type: 'largeViewChanged', open: true });
         }

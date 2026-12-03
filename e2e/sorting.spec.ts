@@ -89,3 +89,46 @@ test('Space opens the large view and Escape closes it', async () => {
   await window.keyboard.press('Escape');
   await expect(window.getByTestId('large-view')).toBeHidden();
 });
+
+test('Enter after clicking Trash keeps the next image', async () => {
+  await selectFirstItem();
+  await window.getByRole('button', { name: 'Trash', exact: true }).click();
+  await expect(window.getByTestId('count-trash')).toContainText('1');
+
+  await window.keyboard.press('Enter');
+
+  await expect(window.getByTestId('count-saved')).toContainText('1');
+  expect(await fileExists(path.join(workspace.savedFolder, 'b.png'))).toBe(
+    true,
+  );
+  expect(await fileExists(path.join(workspace.trashFolder, 'b.png'))).toBe(
+    false,
+  );
+});
+
+test('Space in the large view does not select the last clicked filmstrip item', async () => {
+  await selectFirstItem();
+  await window.keyboard.press('Space');
+  await window
+    .getByLabel('Neighbouring items')
+    .getByRole('button')
+    .nth(1)
+    .click();
+  await window.keyboard.press('ArrowRight');
+  const largeImage = window.getByTestId('large-view').locator('img').first();
+  await expect(largeImage).toHaveAttribute('alt', 'c.png');
+
+  await window.keyboard.press('Space');
+
+  await window.waitForTimeout(200);
+  await expect(largeImage).toHaveAttribute('alt', 'c.png');
+});
+
+test('a filter button pressed with the keyboard keeps focus', async () => {
+  const photosButton = window
+    .getByRole('group', { name: 'Show' })
+    .getByRole('button', { name: 'Photos' });
+  await photosButton.focus();
+  await window.keyboard.press('Enter');
+  await expect(photosButton).toBeFocused();
+});
