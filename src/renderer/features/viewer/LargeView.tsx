@@ -5,12 +5,18 @@ import { useActions, useAppState, useSettings } from '../../state/AppContext';
 import { getNavigableItems } from '../../state/selectors';
 import { DepartingMedia } from './DepartingMedia';
 import { Filmstrip } from './Filmstrip';
+import { useNeighbourPhotoPreload } from './useNeighbourPhotoPreload';
 import { VideoPlayer } from './VideoPlayer';
 
 export function LargeView({ item }: { item: MediaItem }) {
   const state = useAppState();
   const settings = useSettings();
   const actions = useActions();
+  const navigableItems = getNavigableItems(state);
+  useNeighbourPhotoPreload(
+    navigableItems,
+    navigableItems.findIndex((candidate) => candidate.path === item.path),
+  );
   const departing = animationsEnabled(settings.animations)
     ? state.items.filter((candidate) => candidate.path in state.leaving)
     : [];
@@ -37,7 +43,7 @@ export function LargeView({ item }: { item: MediaItem }) {
         ))}
       </div>
       <Filmstrip
-        items={getNavigableItems(state)}
+        items={navigableItems}
         selectedPath={item.path}
         onSelect={actions.select}
       />
