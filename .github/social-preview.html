@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Source of social-preview.png. Render at 1280x640 with a headless browser. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Preview Sans";
+        font-weight: 600;
+        src: url("file:///C:/Windows/Fonts/seguisb.ttf");
+      }
+      @font-face {
+        font-family: "Preview Sans";
+        font-weight: 700;
+        src: url("file:///C:/Windows/Fonts/segoeuib.ttf");
+      }
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      body {
+        box-sizing: border-box;
+        width: 1280px;
+        height: 640px;
+        padding: 32px 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #09090b; /* zinc-950 */
+        font-family: "Preview Sans", sans-serif;
+        text-align: center;
+      }
+      .icon {
+        width: 200px;
+        height: 200px;
+      }
+      .name {
+        margin: 8px 0 0;
+        font-size: 128px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #ffffff;
+      }
+      .tagline {
+        margin: 16px 0 0;
+        font-size: 48px;
+        font-weight: 600;
+        color: #d4d4d8; /* zinc-300 */
+      }
+      .keep {
+        color: #10b981; /* emerald-500 */
+      }
+      .trash {
+        color: #fb7185; /* rose-400: rose-500 is below 7:1 on zinc-950 */
+      }
+    </style>
+  </head>
+  <body>
+    <img class="icon" src="../assets/icon.svg" alt="" />
+    <h1 class="name">Fotovio</h1>
+    <p class="tagline">
+      <span class="keep">Keep</span> the best. <span class="trash">Trash</span> the
+      rest.
+    </p>
+  </body>
+</html>
