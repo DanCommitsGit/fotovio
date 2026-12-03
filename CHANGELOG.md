@@ -1,0 +1,21 @@
+# Changelog
+
+## [0.2.0](https://github.com/DanCommitsGit/fotovio/compare/v0.1.0...v0.2.0) (2026-12-03)
+
+
+### Features
+
+* add a setting for which item is selected after keeping or trashing ([7b3dc19](https://github.com/DanCommitsGit/fotovio/commit/7b3dc19a44d2b98c494dc67cb57e88b90ac49af0))
+* add an Undo button next to Edit that is disabled when there is nothing to undo ([e80e8f1](https://github.com/DanCommitsGit/fotovio/commit/e80e8f1c607c8eeb89baf710cec9a01dd0b145b7))
+* add icons to the action buttons and show Settings as an icon ([ca338b2](https://github.com/DanCommitsGit/fotovio/commit/ca338b2841a049609d31eabbe80e44fb7ca238bb))
+* create Fotovio Saved and Fotovio Trash inside the chosen folder ([e9abe62](https://github.com/DanCommitsGit/fotovio/commit/e9abe623b3c888a9148c3c9e70a50ef129a09611))
+* play videos with sound by default ([f4339d4](https://github.com/DanCommitsGit/fotovio/commit/f4339d4bb9d25d8fb1fbc95d35aef076d6c1daa9))
+* show a button's key in a tooltip when the mouse rests on it ([879944b](https://github.com/DanCommitsGit/fotovio/commit/879944b7845a6ba07c84cd12d0cf206557345ab1))
+* show the next and previous photo in full right away when pressing the arrow keys in the large view ([6f81fb5](https://github.com/DanCommitsGit/fotovio/commit/6f81fb52a6f1cae3a9ed0511981cc3a1c816b6a2))
+* show the photo's thumbnail in the large view while the full photo loads ([70556d2](https://github.com/DanCommitsGit/fotovio/commit/70556d2475e16848310c32b0d3c8f1ff8f54a2d4))
+
+
+### Bug Fixes
+
+* keep keyboard focus on the Photos, Videos, All and tab buttons after pressing Enter or Space on them ([bf84d27](https://github.com/DanCommitsGit/fotovio/commit/bf84d279d00aa1199b10b0a2b247ad589c4ea4d1))
+* make Space play and pause the video in the large view ([d313faa](https://github.com/DanCommitsGit/fotovio/commit/d313faa1dd213b419d945793883f739fdf8ff680))
