@@ -6,7 +6,7 @@ Fotovio is a fast, keyboard-first sorting tool. The media is the focus and the c
 
 ## Layout
 
-- The app opens on a grid of the source folder's photos and videos. With no folder open, it shows a start screen headed "Open a folder", with a card for each recent folder and an "Open folder…" card. A recent folder's card shows its first four photos in a 2 × 2 grid, its name and its path. A folder that no longer exists is greyed out and reads "Not found".
+- The app opens on a grid of the source folder's photos and videos. With no folder open, it shows a start screen headed "Open a folder", with a card for each recent folder and an "Open folder…" card. A recent folder's card shows its first four photos in a 2 × 2 grid, its name and its path. A folder that no longer exists is greyed out, reads "Not found" and has a Remove button.
 - A grid with nothing to show says why in one centred line: "Loading…" while the folder is first read, "All sorted" when every item is in Saved or Trash, "No photos", "No videos" or "No photos or videos", "Nothing saved" and "Trash is empty".
 - Opening an item (Space or double-click) shows it large, with a filmstrip of neighbouring items along the bottom. Esc returns to the grid with the same item selected.
 - A File menu, always visible, holds Open folder…, Open recent, Close folder, Settings… and Exit. Open recent lists up to five folders and ends with Clear recent. Close folder returns to the start screen.

@@ -36,6 +36,7 @@ export function StartScreen() {
               onOpen={() =>
                 void actions.updateSettings({ sourceFolder: folder.path })
               }
+              onRemove={() => void actions.removeRecentFolder(folder.path)}
             />
           ))}
           <button

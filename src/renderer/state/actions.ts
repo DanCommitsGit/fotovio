@@ -133,6 +133,13 @@ export function createActions(
     }
   }
 
+  function removeRecentFolder(path: string) {
+    const recentFolders = getState().settings?.recentFolders ?? [];
+    return updateSettings({
+      recentFolders: recentFolders.filter((folder) => folder !== path),
+    });
+  }
+
   async function chooseBucketFolder(bucket: BucketName) {
     try {
       const folder = await api.folders.chooseFolder();
@@ -343,6 +350,7 @@ export function createActions(
     updateSettings,
     chooseSourceFolder,
     runMenuCommand,
+    removeRecentFolder,
     chooseBucketFolder,
     setTab,
     sortSelected,
