@@ -1,5 +1,8 @@
 # Fotovio
 
+> [!WARNING]
+> All of Fotovio's code was written by AI and has not been reviewed by me. Back up your photos before using it.
+
 Fotovio is a Windows app for going through a folder of photos and videos and deciding which ones to keep. Each item is moved to a Fotovio Saved folder or a Fotovio Trash folder with one key press, so a folder of thousands of files can be sorted in one sitting. Fotovio never deletes a file.
 
 ## The three folders
