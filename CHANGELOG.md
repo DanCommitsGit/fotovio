@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/DanCommitsGit/fotovio/compare/v0.3.0...v0.3.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* make folders load quickly after many sorts and let Undo skip files moved outside Fotovio ([08e2118](https://github.com/DanCommitsGit/fotovio/commit/08e2118044f7f734a88f5cf0da182834c230b47a))
+* make Fotovio refuse Saved and Trash folders that overlap each other or contain your photos ([35d6c9f](https://github.com/DanCommitsGit/fotovio/commit/35d6c9f8cc46262426b4ffe46a1e2684779d9600))
+* make HEIC thumbnails appear when many are on screen at once ([e0e1f82](https://github.com/DanCommitsGit/fotovio/commit/e0e1f8291767ee53c1826df19a19be344726fb0c))
+
 ## [0.3.0](https://github.com/DanCommitsGit/fotovio/compare/v0.2.1...v0.3.0) (2026-12-03)
 
 
