@@ -42,6 +42,6 @@ To release, merge that pull request. The same workflow then:
 
 Installed copies of Fotovio check for updates every hour, so they pick up the new release within about an hour. If a step after the tag fails, the release stays a draft. Re-running the failed workflow run builds the same release commit again, so it only helps when the cause was outside the code, such as a network error. Assets already on the draft are kept, so delete a partly uploaded asset before re-running. When the cause is in the code, fix it on `main` and release a new version with a `fix` commit or a `Release-As: X.Y.Z` line.
 
-CI runs on the release pull request. Merge it only after CI passes: the release job runs the same checks on that commit and stops before building anything if one fails.
+The release pull request shows a CI run that has no jobs and is marked as failed, so it says nothing about the code. The release job runs the checks on the release commit and stops before building anything if one fails.
 
 To choose the next version by hand, put a `Release-As: X.Y.Z` line in a commit body.
