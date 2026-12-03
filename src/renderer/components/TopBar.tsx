@@ -1,3 +1,4 @@
+import type { HotkeyAction } from '../../shared/hotkeys';
 import type { MediaFilter } from '../../shared/settings';
 import { baseName } from '../lib/format';
 import { getRemainingCount } from '../state/selectors';
@@ -7,10 +8,14 @@ import { Button, focusRingClasses } from './Button';
 import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
 import { SegmentedControl } from './SegmentedControl';
 
-const filterOptions: { value: MediaFilter; label: string }[] = [
-  { value: 'photos', label: 'Photos' },
-  { value: 'videos', label: 'Videos' },
-  { value: 'all', label: 'All' },
+const filterOptions: {
+  value: MediaFilter;
+  label: string;
+  hotkeyAction: HotkeyAction;
+}[] = [
+  { value: 'photos', label: 'Photos', hotkeyAction: 'showPhotos' },
+  { value: 'videos', label: 'Videos', hotkeyAction: 'showVideos' },
+  { value: 'all', label: 'All', hotkeyAction: 'showAll' },
 ];
 
 export function TopBar() {

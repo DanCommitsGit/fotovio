@@ -21,7 +21,15 @@ Fotovio is a fast, keyboard-first sorting tool. The media is the focus and the c
 
 - In the large view, a kept item slides right and a trashed item slides left over 200 ms with an ease-out curve, and the next item appears in place.
 - In the grid, a kept or trashed tile fades out over 150 ms.
+- Hotkey tooltips fade in over 150 ms and disappear at once.
 - No other animation. Motion is turned off when the system asks for reduced motion or the user turns animations off in settings.
+
+## Tooltips
+
+- A button that runs a hotkey action shows the action name and its current key in a tooltip after the mouse rests on it for 500 ms.
+- The tooltip is a zinc-900 box with zinc-100 text in both themes, and the key sits in a zinc-700 chip.
+- It appears centred below the button, or above it when there is no room below. It does not show for keyboard focus.
+- Buttons without a hotkey have no tooltip.
 
 ## Keyboard
 

@@ -148,3 +148,27 @@ test('the Undo button is disabled until something is kept and puts it back', asy
   expect(await fileExists(sourcePath('a.png'))).toBe(true);
   await expect(undoButton).toBeDisabled();
 });
+
+test('hovering Trash shows its key after a delay and hides it on leaving', async () => {
+  await selectFirstItem();
+  const trashButton = window.getByRole('button', {
+    name: 'Trash',
+    exact: true,
+  });
+  const tooltip = window.getByRole('tooltip');
+  // A window that is still being shown can drop the pointer, so hover again until the tooltip appears.
+  await expect(async () => {
+    await window.mouse.move(5, 400);
+    await trashButton.hover();
+    await expect(tooltip).toBeHidden();
+    await expect(tooltip).toContainText('Delete', { timeout: 1500 });
+  }).toPass();
+  await expect(tooltip).toContainText('Trash');
+
+  const buttonBox = await trashButton.boundingBox();
+  const tooltipBox = await tooltip.boundingBox();
+  expect(tooltipBox!.y).toBeGreaterThan(buttonBox!.y + buttonBox!.height);
+
+  await window.mouse.move(5, 400);
+  await expect(tooltip).toBeHidden();
+});

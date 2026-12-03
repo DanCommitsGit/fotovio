@@ -1,5 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react';
+import type { HotkeyAction } from '../../shared/hotkeys';
 import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
+import { useHotkeyTooltip } from './useHotkeyTooltip';
 
 type Variant = 'default' | 'keep' | 'trash' | 'primary';
 
@@ -16,16 +18,22 @@ export const focusRingClasses =
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
+  /** The hotkey action this button runs. Shows its key in a tooltip on hover. */
+  hotkeyAction?: HotkeyAction;
 }
 
 export function Button({
   variant = 'default',
   className = '',
+  hotkeyAction,
   onClick,
+  children,
   ...props
 }: ButtonProps) {
+  const { buttonProps, tooltip } = useHotkeyTooltip(hotkeyAction);
   return (
     <button
+      {...buttonProps}
       type="button"
       className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${variantClasses[variant]} ${focusRingClasses} ${className}`}
       onClick={(event) => {
@@ -33,6 +41,9 @@ export function Button({
         onClick?.(event);
       }}
       {...props}
-    />
+    >
+      {children}
+      {tooltip}
+    </button>
   );
 }

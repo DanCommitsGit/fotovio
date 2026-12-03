@@ -12,7 +12,9 @@ export function ItemBar() {
   return (
     <div className="flex min-h-12 items-center gap-2 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
       {state.largeViewOpen && (
-        <Button onClick={actions.closeLargeView}>Back</Button>
+        <Button hotkeyAction="back" onClick={actions.closeLargeView}>
+          Back
+        </Button>
       )}
       <p className="min-w-0 flex-1 truncate text-sm" title={item?.relativePath}>
         {item && (
@@ -24,14 +26,23 @@ export function ItemBar() {
           </>
         )}
       </p>
-      <Button disabled={!state.canUndo} onClick={() => void actions.undo()}>
+      <Button
+        hotkeyAction="undo"
+        disabled={!state.canUndo}
+        onClick={() => void actions.undo()}
+      >
         Undo
       </Button>
-      <Button disabled={!item} onClick={() => actions.setEditing(true)}>
+      <Button
+        hotkeyAction="edit"
+        disabled={!item}
+        onClick={() => actions.setEditing(true)}
+      >
         Edit
       </Button>
       <Button
         variant="trash"
+        hotkeyAction="trash"
         disabled={!item}
         onClick={() => void actions.sortSelected('trash')}
       >
@@ -39,6 +50,7 @@ export function ItemBar() {
       </Button>
       <Button
         variant="keep"
+        hotkeyAction="keep"
         disabled={!item}
         onClick={() => void actions.sortSelected('keep')}
       >
