@@ -69,16 +69,12 @@ export async function listBucketEntries(
   bucketFolder: string,
 ): Promise<BucketEntry[]> {
   const items = await scanMedia(bucketFolder, [], true);
-  return Promise.all(
-    items.map(async (item) => {
-      const move = await journal.latestMoveInto(item.path);
-      return {
-        ...item,
-        originalPath: move?.fromPath ?? null,
-        movedAtMs: move?.atMs ?? null,
-      };
-    }),
-  );
+  const moves = await journal.latestMovesInto(items.map((item) => item.path));
+  return items.map((item, index) => ({
+    ...item,
+    originalPath: moves[index]?.fromPath ?? null,
+    movedAtMs: moves[index]?.atMs ?? null,
+  }));
 }
 
 /** True when a path may be moved by the sorter: inside the source folder. */

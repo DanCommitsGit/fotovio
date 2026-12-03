@@ -217,6 +217,7 @@ export function createActions(
       dispatch({ type: 'selected', path: record.toPath });
     } catch (error) {
       reportError(error);
+      await refreshCanUndo();
     }
   }
 

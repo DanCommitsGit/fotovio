@@ -141,21 +141,29 @@ export class Journal {
     return toExists && !(await fileExists(entry.fromPath));
   }
 
-  /** The most recent completed move that put a file at `filePath`. */
-  async latestMoveInto(filePath: string): Promise<JournalEntry | null> {
-    const wanted = comparablePath(filePath);
-    const entries = await this.readEntries();
-    for (let position = entries.length - 1; position >= 0; position--) {
-      const entry = entries[position];
+  /**
+   * For each path, the most recent completed move that put a file there, or
+   * null. Reads the journal once for all of them.
+   */
+  async latestMovesInto(filePaths: string[]): Promise<(JournalEntry | null)[]> {
+    const latestByPath = new Map<string, JournalEntry>();
+    for (const entry of await this.readEntries()) {
       if (
         entry.status === 'done' &&
-        originOperations.includes(entry.operation) &&
-        comparablePath(entry.toPath) === wanted
+        originOperations.includes(entry.operation)
       ) {
-        return entry;
+        latestByPath.set(comparablePath(entry.toPath), entry);
       }
     }
-    return null;
+    return filePaths.map(
+      (filePath) => latestByPath.get(comparablePath(filePath)) ?? null,
+    );
+  }
+
+  /** The most recent completed move that put a file at `filePath`. */
+  async latestMoveInto(filePath: string): Promise<JournalEntry | null> {
+    const [move] = await this.latestMovesInto([filePath]);
+    return move;
   }
 
   async latestOriginFor(filePath: string): Promise<string | null> {
@@ -177,7 +185,10 @@ export class Journal {
     }
   }
 
-  /** Moves the most recent keep or trash of this session back. */
+  /**
+   * Moves the most recent keep or trash of this session back. When that fails,
+   * the move stays undoable only if its file is still where it was moved to.
+   */
   async undo(): Promise<MoveRecord | null> {
     const last = this.undoStack.pop();
     if (!last) return null;
@@ -186,8 +197,13 @@ export class Journal {
         moveFile(last.toPath, target),
       );
     } catch (error) {
-      this.undoStack.push(last);
-      throw error;
+      if (await fileExists(last.toPath)) {
+        this.undoStack.push(last);
+        throw error;
+      }
+      throw new Error('That file is no longer in Saved or Trash.', {
+        cause: error,
+      });
     }
   }
 }

@@ -60,6 +60,29 @@ describe('Journal', () => {
     ).toBeNull();
   });
 
+  it('finds where several bucket files came from, preferring the latest move', async () => {
+    const first = await writeFileIn(root, 'src/a.jpg');
+    const second = await writeFileIn(root, 'src/b.jpg');
+    const firstKept = await keep(first, path.join(root, 'saved', 'a.jpg'));
+    const secondKept = await keep(second, path.join(root, 'saved', 'b.jpg'));
+    await journal.record('restore', firstKept.toPath, first, (target) =>
+      moveFile(firstKept.toPath, target),
+    );
+    const replacement = await writeFileIn(root, 'src/sub/a.jpg');
+    await keep(replacement, firstKept.toPath);
+
+    const moves = await journal.latestMovesInto([
+      secondKept.toPath,
+      path.join(root, 'other.jpg'),
+      firstKept.toPath,
+    ]);
+    expect(moves.map((move) => move?.fromPath ?? null)).toEqual([
+      second,
+      null,
+      replacement,
+    ]);
+  });
+
   it('undoes the latest moves in reverse order', async () => {
     const first = await writeFileIn(root, 'src/a.jpg');
     const second = await writeFileIn(root, 'src/b.jpg');
@@ -109,6 +132,33 @@ describe('Journal', () => {
       },
     );
     expect(journal.canUndo()).toBe(false);
+  });
+
+  it('skips past a move whose file was moved away outside Fotovio', async () => {
+    const older = await writeFileIn(root, 'src/a.jpg');
+    const newer = await writeFileIn(root, 'src/b.jpg');
+    await keep(older, path.join(root, 'saved', 'a.jpg'));
+    const newerKept = await keep(newer, path.join(root, 'saved', 'b.jpg'));
+    await fs.rename(newerKept.toPath, path.join(root, 'elsewhere.jpg'));
+
+    await expect(journal.undo()).rejects.toThrow(
+      'That file is no longer in Saved or Trash.',
+    );
+    await journal.undo();
+    expect(await pathExists(older)).toBe(true);
+    expect(journal.canUndo()).toBe(false);
+  });
+
+  it('keeps a move that failed while its file is still in place', async () => {
+    const from = await writeFileIn(root, 'src/a.jpg');
+    const kept = await keep(from, path.join(root, 'saved', 'a.jpg'));
+    // A file where the source folder should be makes the move back fail.
+    await fs.rm(path.join(root, 'src'), { recursive: true });
+    await writeFileIn(root, 'src');
+
+    await expect(journal.undo()).rejects.toThrow();
+    expect(await pathExists(kept.toPath)).toBe(true);
+    expect(journal.canUndo()).toBe(true);
   });
 
   it('undo does not overwrite a file that took the original path', async () => {
