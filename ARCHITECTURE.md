@@ -33,7 +33,7 @@ The renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sand
 | `imageEditor`   | Applies rotate, flip, crop and colour adjustments with sharp                                        |
 | `videoEditor`   | Trims videos and makes H.264 previews of videos Chromium cannot play, with ffmpeg                   |
 
-`src/main/ipc.ts` registers one `ipcMain.handle` per channel in the contract. `src/main/appState.ts` holds the current settings, bucket folders and journal, and calls back after every settings change. `src/main/menu.ts` builds the File menu from the settings and rebuilds it after each change. A menu item sends a `MenuCommand` to the renderer, which carries it out with its own actions. `src/main/protocol.ts` serves media to the renderer, using `fileResponse.ts` to serve files with range requests. `src/main/pathUtils.ts` compares paths. `src/main/updater.ts` runs automatic updates.
+`src/main/ipc.ts` registers one `ipcMain.handle` per channel in the contract. `src/main/appState.ts` holds the current settings, bucket folders and journal, and calls back after every settings change. `src/main/menu.ts` builds the File menu from the settings and rebuilds it after each change. A menu item sends a `MenuCommand` to the renderer, which carries it out with its own actions. `src/main/protocol.ts` serves media to the renderer, using `fileResponse.ts` to serve files with range requests. `src/main/pathUtils.ts` compares paths. `src/main/updater.ts` runs automatic updates and the manual check from Settings.
 
 ## Buckets
 
@@ -76,7 +76,7 @@ Thumbnails and previews are cached in the user data folder under `media-cache/`,
 
 ## Renderer
 
-`src/renderer/main.tsx` mounts `App`. Code is grouped by feature under `src/renderer/features/`: `library` (grid), `viewer` (large view and filmstrip), `buckets` (saved and trash views), `settings`, `editor` and `hotkeys`. Components used by more than one feature live in `src/renderer/components/`. `src/renderer/lib/` holds helpers that work on plain values.
+`src/renderer/main.tsx` mounts `App`. Code is grouped by feature under `src/renderer/features/`: `library` (grid), `viewer` (large view and filmstrip), `buckets` (saved and trash views), `settings`, `editor`, `hotkeys`, `start` (the start screen shown when no folder is open) and `folder` (the screen for an open folder, which places the other features). Components used by more than one feature live in `src/renderer/components/`. `src/renderer/lib/` holds helpers that work on plain values.
 
 App state lives in React context with reducers. There is no external state library.
 
