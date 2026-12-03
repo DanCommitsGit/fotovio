@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
+import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
 
 type Variant = 'default' | 'keep' | 'trash' | 'primary';
 
@@ -28,8 +29,7 @@ export function Button({
       type="button"
       className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${variantClasses[variant]} ${focusRingClasses} ${className}`}
       onClick={(event) => {
-        // A mouse click must not leave focus where Enter or Space would press this button again.
-        if (event.detail > 0) event.currentTarget.blur();
+        releaseFocusAfterMouseClick(event);
         onClick?.(event);
       }}
       {...props}

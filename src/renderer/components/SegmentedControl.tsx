@@ -1,4 +1,5 @@
 import { focusRingClasses } from './Button';
+import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
 
 interface SegmentedControlProps<Value extends string> {
   label: string;
@@ -30,7 +31,7 @@ export function SegmentedControl<Value extends string>({
               : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
           }`}
           onClick={(event) => {
-            event.currentTarget.blur();
+            releaseFocusAfterMouseClick(event);
             onChange(option.value);
           }}
         >

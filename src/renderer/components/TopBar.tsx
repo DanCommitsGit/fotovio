@@ -4,6 +4,7 @@ import { getRemainingCount } from '../state/selectors';
 import { useActions, useAppState, useSettings } from '../state/AppContext';
 import type { Tab } from '../state/types';
 import { Button, focusRingClasses } from './Button';
+import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
 import { SegmentedControl } from './SegmentedControl';
 
 const filterOptions: { value: MediaFilter; label: string }[] = [
@@ -56,7 +57,7 @@ export function TopBar() {
                 : 'text-zinc-600 hover:bg-zinc-200 dark:text-zinc-400 dark:hover:bg-zinc-800'
             }`}
             onClick={(event) => {
-              event.currentTarget.blur();
+              releaseFocusAfterMouseClick(event);
               actions.setTab(tab);
             }}
           >
