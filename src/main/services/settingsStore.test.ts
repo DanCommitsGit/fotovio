@@ -60,6 +60,16 @@ describe('validateSettings', () => {
     expect(settings.hotkeys).not.toHaveProperty('bogus');
   });
 
+  it('keeps a valid selectionAfterSort and drops an invalid one', () => {
+    expect(
+      validateSettings({ selectionAfterSort: 'sameDirection' })
+        .selectionAfterSort,
+    ).toBe('sameDirection');
+    expect(
+      validateSettings({ selectionAfterSort: 'last' }).selectionAfterSort,
+    ).toBe('next');
+  });
+
   it('plays videos with sound by default', () => {
     expect(validateSettings({}).muteVideos).toBe(false);
   });

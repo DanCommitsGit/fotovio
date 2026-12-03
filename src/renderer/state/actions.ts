@@ -2,7 +2,11 @@ import type { HotkeyAction } from '../../shared/hotkeys';
 import type { BucketName, EditResult } from '../../shared/ipc-contract';
 import type { Settings } from '../../shared/settings';
 import { errorMessage } from '../lib/format';
-import { pathAfterRemoval, pathAtOffset } from '../lib/library';
+import {
+  pathAfterRemoval,
+  pathAtOffset,
+  type MoveDirection,
+} from '../lib/library';
 import { animationsEnabled } from '../lib/motion';
 import { toggleCurrentVideoPlayback } from '../features/viewer/videoPlayback';
 import {
@@ -35,6 +39,8 @@ export function createActions(
 ) {
   const api = window.fotovio;
   const pathsBeingSorted = new Set<string>();
+  /** The way the last previous, next, row up or row down key moved the selection. */
+  let lastMoveDirection: MoveDirection = 'forward';
 
   function reportError(error: unknown) {
     dispatch({ type: 'errorChanged', message: errorMessage(error) });
@@ -124,6 +130,9 @@ export function createActions(
     const nextPath = pathAfterRemoval(
       getNavigableItems(state).map((item) => item.path),
       path,
+      state.settings.selectionAfterSort === 'sameDirection'
+        ? lastMoveDirection
+        : 'forward',
     );
     pathsBeingSorted.add(path);
     try {
@@ -229,7 +238,9 @@ export function createActions(
     const isRowMove = action === 'rowUp' || action === 'rowDown';
     if (isRowMove && state.largeViewOpen) return;
     const step = isRowMove ? state.columns : 1;
-    const offset = action === 'previous' || action === 'rowUp' ? -step : step;
+    const isBackward = action === 'previous' || action === 'rowUp';
+    lastMoveDirection = isBackward ? 'backward' : 'forward';
+    const offset = isBackward ? -step : step;
     if (state.tab === 'library') {
       const paths = getNavigableItems(state).map((item) => item.path);
       const path = pathAtOffset(paths, getSelectedPath(state), offset);

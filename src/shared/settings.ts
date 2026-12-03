@@ -4,6 +4,7 @@ export type MediaFilter = 'all' | 'photos' | 'videos';
 export type SortOrder = 'name' | 'newest' | 'oldest' | 'largest';
 export type Theme = 'dark' | 'light' | 'system';
 export type ThumbnailSize = 'small' | 'medium' | 'large';
+export type SelectionAfterSort = 'next' | 'sameDirection';
 
 export interface Settings {
   sourceFolder: string | null;
@@ -19,6 +20,8 @@ export interface Settings {
   autoplayVideos: boolean;
   muteVideos: boolean;
   thumbnailSize: ThumbnailSize;
+  /** Which item is selected once the selected one is kept or trashed. */
+  selectionAfterSort: SelectionAfterSort;
   confirmEmptyTrash: boolean;
   checkForUpdates: boolean;
   hotkeys: Record<HotkeyAction, string>;
@@ -36,6 +39,7 @@ export const defaultSettings: Settings = {
   autoplayVideos: true,
   muteVideos: false,
   thumbnailSize: 'medium',
+  selectionAfterSort: 'next',
   confirmEmptyTrash: true,
   checkForUpdates: true,
   hotkeys: defaultHotkeys,
@@ -59,6 +63,7 @@ const enumOptions = {
   sortOrder: ['name', 'newest', 'oldest', 'largest'],
   theme: ['dark', 'light', 'system'],
   thumbnailSize: ['small', 'medium', 'large'],
+  selectionAfterSort: ['next', 'sameDirection'],
 } as const;
 
 /** Merges untrusted input over the defaults, dropping every invalid field. */

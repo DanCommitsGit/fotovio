@@ -34,11 +34,24 @@ export function sortItems<T extends MediaItem>(
   );
 }
 
-/** The path to select once `path` leaves the list: the next one, else the previous one. */
-export function pathAfterRemoval(paths: string[], path: string): string | null {
+export type MoveDirection = 'forward' | 'backward';
+
+/**
+ * The path to select once `path` leaves the list: the neighbour in `direction`,
+ * else the one on the other side.
+ */
+export function pathAfterRemoval(
+  paths: string[],
+  path: string,
+  direction: MoveDirection = 'forward',
+): string | null {
   const index = paths.indexOf(path);
   if (index === -1) return paths[0] ?? null;
-  return paths[index + 1] ?? paths[index - 1] ?? null;
+  const next = paths[index + 1];
+  const previous = paths[index - 1];
+  return (
+    (direction === 'forward' ? (next ?? previous) : (previous ?? next)) ?? null
+  );
 }
 
 /** The path `offset` places away from `path`, clamped to the list. */

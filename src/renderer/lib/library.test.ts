@@ -64,6 +64,11 @@ describe('path navigation', () => {
     expect(pathAfterRemoval(paths, 'c')).toBe('b');
     expect(pathAfterRemoval(['a'], 'a')).toBeNull();
   });
+  it('picks the previous, else the next, after a removal going backward', () => {
+    expect(pathAfterRemoval(paths, 'b', 'backward')).toBe('a');
+    expect(pathAfterRemoval(paths, 'a', 'backward')).toBe('b');
+    expect(pathAfterRemoval(['a'], 'a', 'backward')).toBeNull();
+  });
   it('clamps offsets to the list', () => {
     expect(pathAtOffset(paths, 'b', 1)).toBe('c');
     expect(pathAtOffset(paths, 'c', 5)).toBe('c');

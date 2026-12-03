@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { SortOrder, Theme, ThumbnailSize } from '../../../shared/settings';
+import type {
+  SelectionAfterSort,
+  SortOrder,
+  Theme,
+  ThumbnailSize,
+} from '../../../shared/settings';
 import { Button } from '../../components/Button';
 import { Modal } from '../../components/Modal';
 import { useActions, useAppState, useSettings } from '../../state/AppContext';
@@ -24,6 +29,14 @@ const thumbnailSizeOptions: { value: ThumbnailSize; label: string }[] = [
   { value: 'small', label: 'Small' },
   { value: 'medium', label: 'Medium' },
   { value: 'large', label: 'Large' },
+];
+
+const selectionAfterSortOptions: {
+  value: SelectionAfterSort;
+  label: string;
+}[] = [
+  { value: 'next', label: 'Next item' },
+  { value: 'sameDirection', label: 'Same direction as last move' },
 ];
 
 export function SettingsDialog() {
@@ -88,6 +101,12 @@ export function SettingsDialog() {
           value={settings.thumbnailSize}
           options={thumbnailSizeOptions}
           onChange={(thumbnailSize) => void update({ thumbnailSize })}
+        />
+        <SelectRow
+          label="After keep or trash, go to"
+          value={settings.selectionAfterSort}
+          options={selectionAfterSortOptions}
+          onChange={(selectionAfterSort) => void update({ selectionAfterSort })}
         />
         <ToggleRow
           label="Animations"
