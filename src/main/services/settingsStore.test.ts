@@ -46,18 +46,22 @@ describe('validateSettings', () => {
       theme: 'purple',
       sortOrder: 'newest',
       animations: 'yes',
-      muteVideos: false,
+      muteVideos: true,
       sourceFolder: 42,
       hotkeys: { keep: 'k', trash: 5, bogus: 'x' },
     });
     expect(settings.theme).toBe('dark');
     expect(settings.sortOrder).toBe('newest');
     expect(settings.animations).toBe(true);
-    expect(settings.muteVideos).toBe(false);
+    expect(settings.muteVideos).toBe(true);
     expect(settings.sourceFolder).toBeNull();
     expect(settings.hotkeys.keep).toBe('k');
     expect(settings.hotkeys.trash).toBe('Delete');
     expect(settings.hotkeys).not.toHaveProperty('bogus');
+  });
+
+  it('plays videos with sound by default', () => {
+    expect(validateSettings({}).muteVideos).toBe(false);
   });
 
   it('does not share the default hotkeys object', () => {

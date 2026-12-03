@@ -34,7 +34,7 @@ export const defaultSettings: Settings = {
   theme: 'dark',
   animations: true,
   autoplayVideos: true,
-  muteVideos: true,
+  muteVideos: false,
   thumbnailSize: 'medium',
   confirmEmptyTrash: true,
   checkForUpdates: true,
