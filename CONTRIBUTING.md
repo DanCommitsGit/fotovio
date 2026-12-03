@@ -32,7 +32,7 @@ Commit messages follow Conventional Commits. The details are in the Commits sect
 
 ## Release
 
-Releases come from a release pull request that `.github/workflows/release.yml` keeps up to date on every push to `main`. The pull request bumps `version` in `package.json` and `package-lock.json` and adds the new section to `CHANGELOG.md`. `feat` and `fix` subjects become changelog entries and a `feat` raises the minor version, so write them for the people using the app. Commits of type `docs`, `chore`, `ci`, `test`, `refactor`, `build` and `style` are left out.
+Releases come from a release pull request that `.github/workflows/release.yml` keeps up to date on every push to `main`. The pull request bumps `version` in `package.json` and `package-lock.json` and adds the new section to `CHANGELOG.md`. `feat` and `fix` subjects become changelog entries and a `feat` raises the minor version, so write them for the people using the app. Only `feat`, `fix`, `perf` and `revert` commits appear in the changelog, and only they start a new release.
 
 To release, merge that pull request. The same workflow then:
 
@@ -44,4 +44,4 @@ Installed copies of Fotovio check for updates every hour, so they pick up the ne
 
 Pushes made with the workflow's token do not start CI, so the release pull request has no checks of its own. The release job runs them before publishing.
 
-Set a version by hand with a `Release-As: X.Y.Z` footer on a commit.
+To choose the next version by hand, put a `Release-As: X.Y.Z` line in a commit body.
