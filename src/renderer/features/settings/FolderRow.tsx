@@ -14,15 +14,16 @@ export function FolderRow({
   onReset?: () => void;
 }) {
   return (
-    <SettingRow label={label}>
-      <span
-        className="max-w-56 truncate text-xs text-zinc-500"
-        title={path ?? undefined}
-      >
-        {path}
-      </span>
-      <Button onClick={onChoose}>Choose</Button>
-      {onReset && <Button onClick={onReset}>Reset</Button>}
-    </SettingRow>
+    <div className="flex flex-col pb-1">
+      <SettingRow label={label}>
+        <Button onClick={onChoose}>Choose</Button>
+        {onReset && <Button onClick={onReset}>Reset</Button>}
+      </SettingRow>
+      {path && (
+        <span className="truncate text-xs text-zinc-500" title={path}>
+          {path}
+        </span>
+      )}
+    </div>
   );
 }

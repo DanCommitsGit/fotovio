@@ -1,4 +1,5 @@
 import { focusRingClasses } from '../../components/Button';
+import { SegmentedControl } from '../../components/SegmentedControl';
 import { SettingRow } from './SettingRow';
 
 interface CheckboxProps {
@@ -13,7 +14,7 @@ export function Checkbox({ label, checked, onChange }: CheckboxProps) {
       type="checkbox"
       aria-label={label}
       checked={checked}
-      className={`h-4 w-4 accent-sky-500 ${focusRingClasses}`}
+      className={`h-5 w-5 accent-sky-500 ${focusRingClasses}`}
       onChange={(event) => onChange(event.target.checked)}
     />
   );
@@ -52,6 +53,29 @@ export function SelectRow<Value extends string>({
           </option>
         ))}
       </select>
+    </SettingRow>
+  );
+}
+
+export function SegmentedRow<Value extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: Value;
+  options: { value: Value; label: string }[];
+  onChange: (value: Value) => void;
+}) {
+  return (
+    <SettingRow label={label}>
+      <SegmentedControl
+        label={label}
+        value={value}
+        options={options}
+        onChange={onChange}
+      />
     </SettingRow>
   );
 }
