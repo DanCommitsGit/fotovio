@@ -8,7 +8,7 @@ Pick a folder with a few photos or videos in it. A copy of a real folder works w
 
 ## Steps
 
-1. Open Fotovio and click Choose a folder. Select the folder to sort. The grid fills with its photos and videos, including those in subfolders.
+1. Open Fotovio and click Open folder…. Select the folder to sort. The grid fills with its photos and videos, including those in subfolders.
 
 2. Click a tile to select it. The bar above the grid shows its name and size.
 

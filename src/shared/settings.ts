@@ -6,8 +6,12 @@ export type Theme = 'dark' | 'light' | 'system';
 export type ThumbnailSize = 'small' | 'medium' | 'large';
 export type SelectionAfterSort = 'next' | 'sameDirection';
 
+export const maxRecentFolders = 5;
+
 export interface Settings {
   sourceFolder: string | null;
+  /** Source folders opened before, most recent first. */
+  recentFolders: string[];
   /** null means the default folder inside the source folder. */
   savedFolder: string | null;
   /** null means the default folder inside the source folder. */
@@ -29,6 +33,7 @@ export interface Settings {
 
 export const defaultSettings: Settings = {
   sourceFolder: null,
+  recentFolders: [],
   savedFolder: null,
   trashFolder: null,
   includeSubfolders: true,
@@ -95,6 +100,16 @@ export function validateSettings(input: unknown): Settings {
     ) {
       target[key] = value;
     }
+  }
+  if (Array.isArray(record.recentFolders)) {
+    settings.recentFolders = [
+      ...new Set(
+        record.recentFolders.filter(
+          (folder): folder is string =>
+            typeof folder === 'string' && folder !== '',
+        ),
+      ),
+    ].slice(0, maxRecentFolders);
   }
   if (typeof record.hotkeys === 'object' && record.hotkeys !== null) {
     const hotkeys = record.hotkeys as Record<string, unknown>;

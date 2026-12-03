@@ -1,5 +1,9 @@
 import type { HotkeyAction } from '../../shared/hotkeys';
-import type { BucketName, EditResult } from '../../shared/ipc-contract';
+import type {
+  BucketName,
+  EditResult,
+  MenuCommand,
+} from '../../shared/ipc-contract';
 import type { Settings } from '../../shared/settings';
 import { errorMessage } from '../lib/format';
 import {
@@ -89,9 +93,11 @@ export function createActions(
 
   async function updateSettings(partial: Partial<Settings>) {
     try {
+      if ('sourceFolder' in partial) dispatch({ type: 'folderChanged' });
       const settings = await api.settings.update(partial);
       dispatch({ type: 'settingsLoaded', settings });
-      if (scanSettingKeys.some((key) => key in partial)) await refresh();
+      const changesScan = scanSettingKeys.some((key) => key in partial);
+      if (changesScan && settings.sourceFolder) await refresh();
     } catch (error) {
       reportError(error);
     }
@@ -99,9 +105,28 @@ export function createActions(
 
   async function chooseSourceFolder() {
     try {
-      if (await api.folders.chooseSourceFolder()) await loadSettings();
+      const folder = await api.folders.chooseSourceFolder();
+      if (folder) {
+        dispatch({ type: 'folderChanged' });
+        await loadSettings();
+      }
     } catch (error) {
       reportError(error);
+    }
+  }
+
+  function runMenuCommand(command: MenuCommand) {
+    switch (command.type) {
+      case 'openFolder':
+        return void chooseSourceFolder();
+      case 'openRecentFolder':
+        return void updateSettings({ sourceFolder: command.path });
+      case 'closeFolder':
+        return void updateSettings({ sourceFolder: null });
+      case 'clearRecentFolders':
+        return void updateSettings({ recentFolders: [] });
+      case 'openSettings':
+        return dispatch({ type: 'settingsOpenChanged', open: true });
     }
   }
 
@@ -314,6 +339,7 @@ export function createActions(
     loadSettings,
     updateSettings,
     chooseSourceFolder,
+    runMenuCommand,
     chooseBucketFolder,
     setTab,
     sortSelected,

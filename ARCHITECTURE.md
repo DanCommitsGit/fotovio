@@ -17,22 +17,23 @@ The renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sand
 
 `src/main/index.ts` only wires the pieces together. Each service in `src/main/services/` owns one job:
 
-| Service         | Job                                                                                               |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| `buckets`       | Works out the saved and trash folders for a source folder                                         |
-| `sorter`        | Keeps, trashes and restores files and lists a bucket, each move through `fileMover` and `journal` |
-| `mediaScanner`  | Lists photos and videos in the source folder, skipping the bucket folders                         |
-| `fileMover`     | Moves a file without ever deleting it, with a collision-safe name                                 |
-| `journal`       | Records every move on disk so moves can be undone and restored after a crash                      |
-| `settingsStore` | Reads, validates and writes settings                                                              |
-| `systemTrash`   | Sends files from the app trash to the operating system's trash                                    |
-| `cacheJobs`     | Cache keys and the limited, de-duplicated jobs that fill the cache folder                         |
-| `thumbnails`    | Makes and caches grid thumbnails                                                                  |
-| `heic`          | Decodes HEIC and HEIF photos into JPEG previews                                                   |
-| `imageEditor`   | Applies rotate, flip, crop and colour adjustments with sharp                                      |
-| `videoEditor`   | Trims videos and makes H.264 previews of videos Chromium cannot play, with ffmpeg                 |
+| Service         | Job                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `buckets`       | Works out the saved and trash folders for a source folder                                           |
+| `sorter`        | Keeps, trashes and restores files and lists a bucket, each move through `fileMover` and `journal`   |
+| `mediaScanner`  | Lists photos and videos in the source folder, skipping the bucket folders                           |
+| `fileMover`     | Moves a file without ever deleting it, with a collision-safe name                                   |
+| `journal`       | Records every move on disk so moves can be undone and restored after a crash                        |
+| `settingsStore` | Reads, validates and writes settings                                                                |
+| `recentFolders` | Keeps the list of recently opened source folders and finds the photos their start-screen cards show |
+| `systemTrash`   | Sends files from the app trash to the operating system's trash                                      |
+| `cacheJobs`     | Cache keys and the limited, de-duplicated jobs that fill the cache folder                           |
+| `thumbnails`    | Makes and caches grid thumbnails                                                                    |
+| `heic`          | Decodes HEIC and HEIF photos into JPEG previews                                                     |
+| `imageEditor`   | Applies rotate, flip, crop and colour adjustments with sharp                                        |
+| `videoEditor`   | Trims videos and makes H.264 previews of videos Chromium cannot play, with ffmpeg                   |
 
-`src/main/ipc.ts` registers one `ipcMain.handle` per channel in the contract. `src/main/appState.ts` holds the current settings, bucket folders and journal. `src/main/protocol.ts` serves media to the renderer, using `fileResponse.ts` to serve files with range requests. `src/main/pathUtils.ts` compares paths. `src/main/updater.ts` runs automatic updates.
+`src/main/ipc.ts` registers one `ipcMain.handle` per channel in the contract. `src/main/appState.ts` holds the current settings, bucket folders and journal, and calls back after every settings change. `src/main/menu.ts` builds the File menu from the settings and rebuilds it after each change. A menu item sends a `MenuCommand` to the renderer, which carries it out with its own actions. `src/main/protocol.ts` serves media to the renderer, using `fileResponse.ts` to serve files with range requests. `src/main/pathUtils.ts` compares paths. `src/main/updater.ts` runs automatic updates.
 
 ## Buckets
 
@@ -69,7 +70,7 @@ The renderer loads media from the `fotovio-media://` scheme, never from `file://
 | `fotovio-media://thumb/<encoded path>`    | A cached thumbnail                                                                       |
 | `fotovio-media://preview/<encoded path>`  | A cached H.264 copy of a video Chromium cannot play                                      |
 
-The handler only serves files inside the current source folder or a bucket folder. Anything else gets a 403.
+The handler serves any route for files inside the current source folder or a bucket folder, and only `thumb` for files inside a recent folder, so the start screen can show them. Anything else gets a 403. `src/main/mediaAccess.ts` holds this check.
 
 Thumbnails and previews are cached in the user data folder under `media-cache/`, keyed by path, size and modification time.
 

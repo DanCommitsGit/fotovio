@@ -2,11 +2,11 @@
 
 ## Sort a different folder
 
-Click the folder name at the left of the top bar, or click Choose next to Folder in Settings, and pick another folder. The grid shows the new folder's items. Fotovio Saved and Fotovio Trash are looked up again inside the new folder, unless you chose other folders for them.
+Click File > Open folder…, or press Ctrl+O, and pick another folder. To go back to a folder you opened before, use File > Open recent. File > Close folder, or Ctrl+W, shows the start screen, where each recent folder has a card. The grid shows the new folder's items. Fotovio Saved and Fotovio Trash are looked up again inside the new folder, unless you chose other folders for them.
 
 ## Choose where kept and trashed items go
 
-1. Click Settings.
+1. Click File > Settings…, or press Ctrl+,.
 2. Click Choose next to Saved folder or Trash folder and pick a folder.
 
 The Saved and Trash tabs now show that folder, and new items go there. Items already in the old folder stay where they are.

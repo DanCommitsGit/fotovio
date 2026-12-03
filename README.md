@@ -31,7 +31,7 @@ An installed copy checks for updates every hour and downloads new versions on it
 
 ## Use
 
-1. Click Choose a folder and pick the folder to sort.
+1. Click Open folder… and pick the folder to sort.
 2. Select an item and press Enter to keep it or Delete to trash it. Press Space to open it large, and Esc to go back to the grid.
 3. Press Ctrl+Z to undo the last keep or trash.
 4. Use the Saved and Trash tabs to review what you sorted and to restore items.

@@ -1,11 +1,10 @@
-import { Settings } from 'lucide-react';
 import type { HotkeyAction } from '../../shared/hotkeys';
 import type { MediaFilter } from '../../shared/settings';
 import { baseName } from '../lib/format';
 import { getRemainingCount } from '../state/selectors';
 import { useActions, useAppState, useSettings } from '../state/AppContext';
 import type { Tab } from '../state/types';
-import { Button, focusRingClasses } from './Button';
+import { focusRingClasses } from './Button';
 import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
 import { SegmentedControl } from './SegmentedControl';
 
@@ -36,14 +35,13 @@ export function TopBar() {
 
   return (
     <header className="flex flex-wrap items-center gap-3 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
-      <Button
-        data-testid="choose-folder-button"
+      <span
+        data-testid="folder-name"
         title={settings.sourceFolder ?? undefined}
-        className="max-w-48 truncate"
-        onClick={() => void actions.chooseSourceFolder()}
+        className="max-w-48 truncate px-1 text-sm font-medium"
       >
         {baseName(settings.sourceFolder ?? '')}
-      </Button>
+      </span>
       <SegmentedControl
         label="Show"
         options={filterOptions}
@@ -77,13 +75,6 @@ export function TopBar() {
           </button>
         ))}
       </nav>
-      <Button
-        data-testid="settings-button"
-        aria-label="Settings"
-        icon={Settings}
-        className="ml-auto"
-        onClick={() => actions.setSettingsOpen(true)}
-      />
     </header>
   );
 }

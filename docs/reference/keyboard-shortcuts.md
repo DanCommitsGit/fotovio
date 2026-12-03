@@ -19,6 +19,14 @@ These are the default keys. Each one can be changed in Settings, as described in
 | Videos     | 2           | Shows only videos                                                         |
 | All        | 3           | Shows photos and videos                                                   |
 
+The File menu has three more keys, which cannot be changed:
+
+| Action       | Key    |
+| ------------ | ------ |
+| Open folder… | Ctrl+O |
+| Close folder | Ctrl+W |
+| Settings…    | Ctrl+, |
+
 Keep, Trash, Undo, Open, Edit and Fullscreen do not repeat while the key is held down.
 
 Keys are ignored while Settings, the editor or the move-to-system-trash confirmation is open, and while a text field or select box has focus. Row up and Row down do nothing in the large view, and Open does nothing there when the item is a photo.

@@ -3,6 +3,7 @@ import started from 'electron-squirrel-startup';
 import { appState } from './appState';
 import { applyContentSecurityPolicy } from './contentSecurityPolicy';
 import { registerIpcHandlers } from './ipc';
+import { updateApplicationMenu } from './menu';
 import { registerMediaProtocol, registerMediaScheme } from './protocol';
 import { startAutoUpdates } from './updater';
 import { createMainWindow } from './window';
@@ -24,6 +25,10 @@ app.whenReady().then(async () => {
   applyContentSecurityPolicy(MAIN_WINDOW_VITE_DEV_SERVER_URL);
   registerMediaProtocol();
   registerIpcHandlers();
+  await updateApplicationMenu(appState.settings);
+  appState.onSettingsChanged(
+    (settings) => void updateApplicationMenu(settings),
+  );
   createMainWindow();
   startAutoUpdates();
 

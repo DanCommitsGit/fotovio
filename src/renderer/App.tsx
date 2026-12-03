@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Button } from './components/Button';
 import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import { BucketGrid } from './features/buckets/BucketGrid';
@@ -9,6 +8,7 @@ import { useHotkeys } from './features/hotkeys/useHotkeys';
 import { ItemBar } from './features/library/ItemBar';
 import { LibraryGrid } from './features/library/LibraryGrid';
 import { SettingsDialog } from './features/settings/SettingsDialog';
+import { StartScreen } from './features/start/StartScreen';
 import { LargeView } from './features/viewer/LargeView';
 import { applyTheme } from './lib/theme';
 import { AppProvider, useActions, useAppState } from './state/AppContext';
@@ -30,15 +30,9 @@ function Screen() {
 
   if (!settings.sourceFolder) {
     return (
-      <div className="flex h-full items-center justify-center">
-        <Button
-          variant="primary"
-          data-testid="choose-folder-button"
-          className="px-5 py-2.5 text-base"
-          onClick={() => void actions.chooseSourceFolder()}
-        >
-          Choose a folder
-        </Button>
+      <div className="flex h-full flex-col">
+        <StartScreen />
+        {state.settingsOpen && <SettingsDialog />}
         {state.errorMessage && (
           <Toast
             message={state.errorMessage}

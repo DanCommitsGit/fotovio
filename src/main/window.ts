@@ -16,7 +16,6 @@ export function createMainWindow(): BrowserWindow {
       sandbox: true,
     },
   });
-  window.setMenuBarVisibility(false);
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {

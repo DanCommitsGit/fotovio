@@ -19,6 +19,7 @@ import {
   restoreFile,
   trashFile,
 } from './services/sorter';
+import { listRecentFolders } from './services/recentFolders';
 import { emptyToSystemTrash } from './services/systemTrash';
 import { getPlayablePreviewPath, trimVideo } from './services/videoEditor';
 
@@ -60,6 +61,9 @@ export function registerIpcHandlers(): void {
     return folder;
   });
   ipcMain.handle(IpcChannel.foldersChoose, chooseFolder);
+  ipcMain.handle(IpcChannel.foldersListRecent, () =>
+    listRecentFolders(appState.settings.recentFolders),
+  );
 
   ipcMain.handle(IpcChannel.libraryScan, async () => {
     const buckets = appState.requireBuckets();

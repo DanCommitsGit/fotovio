@@ -67,4 +67,5 @@ export type Action =
   | { type: 'bucketEntryRemoved'; bucket: BucketName; path: string }
   | { type: 'columnsChanged'; columns: number }
   | { type: 'errorChanged'; message: string | null }
-  | { type: 'canUndoChanged'; canUndo: boolean };
+  | { type: 'canUndoChanged'; canUndo: boolean }
+  | { type: 'folderChanged' };

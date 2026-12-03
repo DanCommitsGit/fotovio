@@ -68,3 +68,27 @@ describe('reducer itemSorted', () => {
     expect(next.selectedPath).toBe('C:\\p\\b.jpg');
   });
 });
+
+describe('reducer folderChanged', () => {
+  it('clears the previous folder but keeps settings and layout', () => {
+    const settings = { theme: 'light' } as AppState['settings'];
+    const next = reducer(
+      {
+        ...stateWithItems,
+        settings,
+        tab: 'trash',
+        largeViewOpen: true,
+        editing: true,
+        settingsOpen: true,
+        columns: 4,
+      },
+      { type: 'folderChanged' },
+    );
+    expect(next).toEqual({
+      ...initialState,
+      settings,
+      settingsOpen: true,
+      columns: 4,
+    });
+  });
+});

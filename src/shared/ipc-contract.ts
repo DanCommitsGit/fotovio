@@ -26,6 +26,13 @@ export interface LibraryScan {
   items: MediaItem[];
 }
 
+export interface RecentFolder {
+  path: string;
+  exists: boolean;
+  /** The first few photos directly inside the folder, by name. */
+  previewItems: MediaItem[];
+}
+
 export interface BucketEntry extends MediaItem {
   /** Where the file was before it was moved into the bucket, if known. */
   originalPath: string | null;
@@ -83,6 +90,7 @@ export const IpcChannel = {
   settingsUpdate: 'settings:update',
   foldersChooseSource: 'folders:choose-source',
   foldersChoose: 'folders:choose',
+  foldersListRecent: 'folders:list-recent',
   libraryScan: 'library:scan',
   libraryListBucket: 'library:list-bucket',
   sortingKeep: 'sorting:keep',
@@ -97,7 +105,16 @@ export const IpcChannel = {
   mediaPreparePreview: 'media:prepare-preview',
   shellRevealInFolder: 'shell:reveal-in-folder',
   appGetVersion: 'app:get-version',
+  menuCommand: 'menu:command',
 } as const;
+
+/** A File menu item the renderer carries out. */
+export type MenuCommand =
+  | { type: 'openFolder' }
+  | { type: 'openRecentFolder'; path: string }
+  | { type: 'closeFolder' }
+  | { type: 'clearRecentFolders' }
+  | { type: 'openSettings' };
 
 export interface FotovioApi {
   settings: {
@@ -108,6 +125,7 @@ export interface FotovioApi {
     /** Opens a folder dialog and saves the choice as the source folder. */
     chooseSourceFolder(): Promise<string | null>;
     chooseFolder(): Promise<string | null>;
+    listRecent(): Promise<RecentFolder[]>;
   };
   library: {
     scan(): Promise<LibraryScan>;
@@ -141,5 +159,9 @@ export interface FotovioApi {
   };
   app: {
     getVersion(): Promise<string>;
+  };
+  menu: {
+    /** Calls back when a File menu item is chosen. Returns a function that stops listening. */
+    onCommand(callback: (command: MenuCommand) => void): () => void;
   };
 }

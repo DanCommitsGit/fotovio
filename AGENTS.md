@@ -6,7 +6,7 @@ Read `ARCHITECTURE.md` before changing code and `DESIGN.md` before changing UI.
 
 - Fotovio never deletes a user's file. Every move goes through `fileMover` and is recorded by `journal`. Do not call `fs.rm` or `fs.unlink` on user files outside `fileMover`, or `shell.trashItem` outside `systemTrash`. `fileMover` may remove the original only after a cross-drive copy has been verified.
 - The renderer never touches the file system. New main-process abilities are added to `FotovioApi` in `src/shared/ipc-contract.ts`, the preload bridge and `src/main/ipc.ts` together.
-- The media protocol only serves files inside the source folder or a bucket folder. Keep that check when changing `src/main/protocol.ts`.
+- The media protocol only serves files inside the source folder or a bucket folder, plus thumbnails of files inside a recent folder. That check lives in `src/main/mediaAccess.ts`. Keep it when changing `src/main/protocol.ts`.
 - Each file holds one responsibility. Entry points (`src/main/index.ts`, `src/renderer/main.tsx`) only wire things together. Helpers that work on plain values (strings, numbers, paths, times) go in `src/shared/` or `src/renderer/lib/`, not next to their first caller.
 - Use descriptive names. No abbreviations such as `idx`, `cfg` or `fmt`, including in callbacks.
 - Comments explain the code to the next reader. Do not write comments that justify a change or address a person.

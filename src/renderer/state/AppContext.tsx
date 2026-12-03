@@ -31,6 +31,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     void actions.loadSettings();
   }, [actions]);
 
+  useEffect(
+    () => window.fotovio.menu.onCommand(actions.runMenuCommand),
+    [actions],
+  );
+
   return (
     <ActionsContext.Provider value={actions}>
       <StateContext.Provider value={state}>{children}</StateContext.Provider>

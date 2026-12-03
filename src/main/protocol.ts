@@ -3,7 +3,7 @@ import { parseMediaUrl } from '../shared/media-url';
 import { isHeic } from '../shared/media-types';
 import { appState } from './appState';
 import { serveFile } from './fileResponse';
-import { isInsideFolder } from './pathUtils';
+import { isServablePath } from './mediaAccess';
 import { getHeicPreviewPath } from './services/heic';
 import { getThumbnailPath } from './services/thumbnails';
 import { getPlayablePreviewPath } from './services/videoEditor';
@@ -25,21 +25,18 @@ export function registerMediaScheme(): void {
   ]);
 }
 
-/** True when the path is inside the source folder or a bucket folder. */
-export function isServablePath(filePath: string): boolean {
-  const buckets = appState.buckets;
-  if (!buckets) return false;
-  return [buckets.source, buckets.saved, buckets.trash].some((folder) =>
-    isInsideFolder(filePath, folder),
-  );
-}
-
 export function registerMediaProtocol(): void {
   protocol.handle(scheme, async (request) => {
     const parsed = parseMediaUrl(request.url);
     if (!parsed) return new Response(null, { status: 400 });
     const { route, filePath } = parsed;
-    if (!isServablePath(filePath)) return new Response(null, { status: 403 });
+    const isServable = isServablePath(
+      filePath,
+      route,
+      appState.buckets,
+      appState.settings.recentFolders,
+    );
+    if (!isServable) return new Response(null, { status: 403 });
     try {
       if (route === 'thumb') {
         const thumbnailPath = await getThumbnailPath(

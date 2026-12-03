@@ -1,5 +1,9 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import { IpcChannel, type FotovioApi } from '../shared/ipc-contract';
+import {
+  IpcChannel,
+  type FotovioApi,
+  type MenuCommand,
+} from '../shared/ipc-contract';
 
 const api: FotovioApi = {
   settings: {
@@ -10,6 +14,7 @@ const api: FotovioApi = {
     chooseSourceFolder: () =>
       ipcRenderer.invoke(IpcChannel.foldersChooseSource),
     chooseFolder: () => ipcRenderer.invoke(IpcChannel.foldersChoose),
+    listRecent: () => ipcRenderer.invoke(IpcChannel.foldersListRecent),
   },
   library: {
     scan: () => ipcRenderer.invoke(IpcChannel.libraryScan),
@@ -51,6 +56,16 @@ const api: FotovioApi = {
   },
   app: {
     getVersion: () => ipcRenderer.invoke(IpcChannel.appGetVersion),
+  },
+  menu: {
+    onCommand: (callback) => {
+      const listener = (_event: unknown, command: MenuCommand) =>
+        callback(command);
+      ipcRenderer.on(IpcChannel.menuCommand, listener);
+      return () => {
+        ipcRenderer.removeListener(IpcChannel.menuCommand, listener);
+      };
+    },
   },
 };
 

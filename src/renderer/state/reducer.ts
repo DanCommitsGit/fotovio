@@ -108,5 +108,12 @@ export function reducer(state: AppState, action: Action): AppState {
       return { ...state, errorMessage: action.message };
     case 'canUndoChanged':
       return { ...state, canUndo: action.canUndo };
+    case 'folderChanged':
+      return {
+        ...initialState,
+        settings: state.settings,
+        settingsOpen: state.settingsOpen,
+        columns: state.columns,
+      };
   }
 }
