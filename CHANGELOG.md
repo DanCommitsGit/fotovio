@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/DanCommitsGit/fotovio/compare/v0.2.0...v0.2.1) (2026-12-03)
+
+
+### chore
+
+* format the social preview HTML and correct the release recovery steps ([3e4c015](https://github.com/DanCommitsGit/fotovio/commit/3e4c01513fa614d3a8d56d94e9c8087f27f62ead))
+
 ## [0.2.0](https://github.com/DanCommitsGit/fotovio/compare/v0.1.0...v0.2.0) (2026-12-03)
 
 
