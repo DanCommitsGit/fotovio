@@ -100,6 +100,7 @@ export function registerIpcHandlers(): void {
     ),
   );
   ipcMain.handle(IpcChannel.sortingUndo, () => appState.journal.undo());
+  ipcMain.handle(IpcChannel.sortingCanUndo, () => appState.journal.canUndo());
   ipcMain.handle(IpcChannel.sortingRestore, (_event, filePath: unknown) => {
     assertString(filePath);
     const buckets = appState.requireBuckets();

@@ -88,6 +88,7 @@ export const IpcChannel = {
   sortingKeep: 'sorting:keep',
   sortingTrash: 'sorting:trash',
   sortingUndo: 'sorting:undo',
+  sortingCanUndo: 'sorting:can-undo',
   sortingRestore: 'sorting:restore',
   trashEmptyToSystemTrash: 'trash:empty-to-system-trash',
   editingApplyImageEdits: 'editing:apply-image-edits',
@@ -116,6 +117,8 @@ export interface FotovioApi {
     keep(path: string): Promise<MoveRecord>;
     trash(path: string): Promise<MoveRecord>;
     undo(): Promise<MoveRecord | null>;
+    /** True while a keep or trash can be undone. */
+    canUndo(): Promise<boolean>;
     /** Moves a bucket file back to where it came from, or to the source folder root. */
     restore(path: string): Promise<MoveRecord>;
   };

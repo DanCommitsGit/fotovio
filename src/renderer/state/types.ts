@@ -35,6 +35,8 @@ export interface AppState {
   /** Number of tiles in a grid row. */
   columns: number;
   errorMessage: string | null;
+  /** Whether the main process has a keep or trash to undo. */
+  canUndo: boolean;
 }
 
 export type Action =
@@ -64,4 +66,5 @@ export type Action =
   | { type: 'itemRemoved'; path: string }
   | { type: 'bucketEntryRemoved'; bucket: BucketName; path: string }
   | { type: 'columnsChanged'; columns: number }
-  | { type: 'errorChanged'; message: string | null };
+  | { type: 'errorChanged'; message: string | null }
+  | { type: 'canUndoChanged'; canUndo: boolean };

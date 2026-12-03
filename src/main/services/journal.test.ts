@@ -76,6 +76,41 @@ describe('Journal', () => {
     expect(await journal.undo()).toBeNull();
   });
 
+  it('reports whether there is a move to undo', async () => {
+    expect(journal.canUndo()).toBe(false);
+    const from = await writeFileIn(root, 'src/a.jpg');
+    await keep(from, path.join(root, 'saved', 'a.jpg'));
+    expect(journal.canUndo()).toBe(true);
+    await journal.undo();
+    expect(journal.canUndo()).toBe(false);
+  });
+
+  it('cannot undo a file that was restored or sent to the system trash', async () => {
+    const restoredFrom = await writeFileIn(root, 'src/a.jpg');
+    const keptTo = path.join(root, 'saved', 'a.jpg');
+    await keep(restoredFrom, keptTo);
+    await journal.record('restore', keptTo, restoredFrom, (target) =>
+      moveFile(keptTo, target),
+    );
+    expect(journal.canUndo()).toBe(false);
+
+    const trashedFrom = await writeFileIn(root, 'src/b.jpg');
+    const trashedTo = path.join(root, 'trash', 'b.jpg');
+    await journal.record('trash', trashedFrom, trashedTo, (target) =>
+      moveFile(trashedFrom, target),
+    );
+    await journal.record(
+      'system-trash',
+      trashedTo,
+      trashedTo,
+      async (target) => {
+        await fs.rm(target);
+        return target;
+      },
+    );
+    expect(journal.canUndo()).toBe(false);
+  });
+
   it('undo does not overwrite a file that took the original path', async () => {
     const from = await writeFileIn(root, 'src/a.jpg', 'old');
     await keep(from, path.join(root, 'saved', 'a.jpg'));

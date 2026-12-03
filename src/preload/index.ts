@@ -20,6 +20,7 @@ const api: FotovioApi = {
     keep: (path) => ipcRenderer.invoke(IpcChannel.sortingKeep, path),
     trash: (path) => ipcRenderer.invoke(IpcChannel.sortingTrash, path),
     undo: () => ipcRenderer.invoke(IpcChannel.sortingUndo),
+    canUndo: () => ipcRenderer.invoke(IpcChannel.sortingCanUndo),
     restore: (path) => ipcRenderer.invoke(IpcChannel.sortingRestore, path),
   },
   trash: {

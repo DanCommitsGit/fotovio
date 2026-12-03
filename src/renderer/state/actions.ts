@@ -46,6 +46,17 @@ export function createActions(
     dispatch({ type: 'errorChanged', message: errorMessage(error) });
   }
 
+  async function refreshCanUndo() {
+    try {
+      dispatch({
+        type: 'canUndoChanged',
+        canUndo: await api.sorting.canUndo(),
+      });
+    } catch (error) {
+      reportError(error);
+    }
+  }
+
   async function refresh() {
     try {
       const [scan, saved, trash] = await Promise.all([
@@ -60,6 +71,7 @@ export function createActions(
         saved,
         trash,
       });
+      await refreshCanUndo();
     } catch (error) {
       reportError(error);
     }
@@ -150,6 +162,7 @@ export function createActions(
         const durationMs = state.largeViewOpen ? viewerSlideMs : gridFadeMs;
         setTimeout(() => dispatch({ type: 'itemRemoved', path }), durationMs);
       }
+      await refreshCanUndo();
     } catch (error) {
       reportError(error);
     } finally {
@@ -160,7 +173,10 @@ export function createActions(
   async function undo() {
     try {
       const record = await api.sorting.undo();
-      if (!record) return;
+      if (!record) {
+        await refreshCanUndo();
+        return;
+      }
       await refresh();
       // The undo record's toPath is where the file is now.
       dispatch({ type: 'selected', path: record.toPath });

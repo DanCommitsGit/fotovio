@@ -16,6 +16,7 @@ export const initialState: AppState = {
   leaving: {},
   columns: 1,
   errorMessage: null,
+  canUndo: false,
 };
 
 export function reducer(state: AppState, action: Action): AppState {
@@ -105,5 +106,7 @@ export function reducer(state: AppState, action: Action): AppState {
       return { ...state, columns: action.columns };
     case 'errorChanged':
       return { ...state, errorMessage: action.message };
+    case 'canUndoChanged':
+      return { ...state, canUndo: action.canUndo };
   }
 }

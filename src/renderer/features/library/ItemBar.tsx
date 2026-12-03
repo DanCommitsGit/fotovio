@@ -24,6 +24,9 @@ export function ItemBar() {
           </>
         )}
       </p>
+      <Button disabled={!state.canUndo} onClick={() => void actions.undo()}>
+        Undo
+      </Button>
       <Button disabled={!item} onClick={() => actions.setEditing(true)}>
         Edit
       </Button>

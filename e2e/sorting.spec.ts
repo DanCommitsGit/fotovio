@@ -132,3 +132,19 @@ test('a filter button pressed with the keyboard keeps focus', async () => {
   await window.keyboard.press('Enter');
   await expect(photosButton).toBeFocused();
 });
+
+test('the Undo button is disabled until something is kept and puts it back', async () => {
+  const undoButton = window.getByRole('button', { name: 'Undo', exact: true });
+  await expect(undoButton).toBeDisabled();
+
+  await selectFirstItem();
+  await window.keyboard.press('Enter');
+  await expect(window.getByTestId('count-saved')).toContainText('1');
+  await expect(undoButton).toBeEnabled();
+
+  await undoButton.click();
+
+  await expect(window.getByTestId('count-saved')).toContainText('0');
+  expect(await fileExists(sourcePath('a.png'))).toBe(true);
+  await expect(undoButton).toBeDisabled();
+});

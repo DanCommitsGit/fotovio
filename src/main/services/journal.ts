@@ -114,6 +114,9 @@ export class Journal {
     if (undoableOperations.includes(operation)) {
       this.undoStack.push(moveRecord);
     }
+    if (operation === 'restore' || operation === 'system-trash') {
+      this.forgetUndoableMovesInto(fromPath);
+    }
     return moveRecord;
   }
 
@@ -157,6 +160,21 @@ export class Journal {
 
   async latestOriginFor(filePath: string): Promise<string | null> {
     return (await this.latestMoveInto(filePath))?.fromPath ?? null;
+  }
+
+  /** True while a keep or trash of this session can still be undone. */
+  canUndo(): boolean {
+    return this.undoStack.length > 0;
+  }
+
+  /** Drops undo records for a file that left `filePath`, since there is nothing there to move back. */
+  private forgetUndoableMovesInto(filePath: string): void {
+    const gone = comparablePath(filePath);
+    for (let position = this.undoStack.length - 1; position >= 0; position--) {
+      if (comparablePath(this.undoStack[position].toPath) === gone) {
+        this.undoStack.splice(position, 1);
+      }
+    }
   }
 
   /** Moves the most recent keep or trash of this session back. */
