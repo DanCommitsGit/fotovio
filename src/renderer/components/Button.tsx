@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react';
 import type { ButtonHTMLAttributes } from 'react';
 import type { HotkeyAction } from '../../shared/hotkeys';
 import { releaseFocusAfterMouseClick } from './releaseFocusAfterMouseClick';
@@ -20,12 +21,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   /** The hotkey action this button runs. Shows its key in a tooltip on hover. */
   hotkeyAction?: HotkeyAction;
+  /** Drawn before the label at 16 px in the button's text colour. */
+  icon?: LucideIcon;
 }
 
 export function Button({
   variant = 'default',
   className = '',
   hotkeyAction,
+  icon: Icon,
   onClick,
   children,
   ...props
@@ -35,13 +39,14 @@ export function Button({
     <button
       {...buttonProps}
       type="button"
-      className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${variantClasses[variant]} ${focusRingClasses} ${className}`}
+      className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${Icon ? 'inline-flex items-center justify-center gap-1.5' : ''} ${variantClasses[variant]} ${focusRingClasses} ${className}`}
       onClick={(event) => {
         releaseFocusAfterMouseClick(event);
         onClick?.(event);
       }}
       {...props}
     >
+      {Icon && <Icon size={16} />}
       {children}
       {tooltip}
     </button>

@@ -1,3 +1,4 @@
+import { Settings } from 'lucide-react';
 import type { HotkeyAction } from '../../shared/hotkeys';
 import type { MediaFilter } from '../../shared/settings';
 import { baseName } from '../lib/format';
@@ -78,11 +79,11 @@ export function TopBar() {
       </nav>
       <Button
         data-testid="settings-button"
+        aria-label="Settings"
+        icon={Settings}
         className="ml-auto"
         onClick={() => actions.setSettingsOpen(true)}
-      >
-        Settings
-      </Button>
+      />
     </header>
   );
 }

@@ -1,3 +1,4 @@
+import { Trash } from 'lucide-react';
 import type { BucketName } from '../../../shared/ipc-contract';
 import { Button } from '../../components/Button';
 import { TileGrid } from '../../components/TileGrid';
@@ -17,11 +18,13 @@ export function BucketGrid({ bucket }: { bucket: BucketName }) {
         <div className="flex gap-2 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
           <Button
             disabled={entries.length === 0}
+            icon={Trash}
             onClick={() => void actions.requestSystemTrash(null)}
           >
             Move to system trash
           </Button>
           <Button
+            icon={Trash}
             disabled={!selectedPath}
             onClick={() =>
               selectedPath && void actions.requestSystemTrash([selectedPath])

@@ -17,6 +17,13 @@ Fotovio is a fast, keyboard-first sorting tool. The media is the focus and the c
 - Neutrals use Tailwind's `zinc` scale. Keep is `emerald-500`, trash is `rose-500`, selection and focus rings are `sky-500`.
 - Every interactive element shows a visible focus ring.
 
+## Icons
+
+- Icons come from `lucide-react`, at 16 px with the default 2 px stroke, in the button's text colour.
+- Action buttons show the icon to the left of their label: Keep, Trash, Undo, Edit, Restore and the two "Move to system trash" buttons.
+- Settings is the only icon-only button, and it carries an `aria-label`.
+- The filter, the tabs and other buttons have no icon.
+
 ## Motion
 
 - In the large view, a kept item slides right and a trashed item slides left over 200 ms with an ease-out curve, and the next item appears in place.

@@ -1,3 +1,4 @@
+import { ArchiveArrowUp } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { BucketEntry } from '../../../shared/ipc-contract';
 import { Button } from '../../components/Button';
@@ -52,6 +53,7 @@ export function BucketTile({
         <div className="flex gap-1">
           <Button
             className="flex-1 px-2 py-1 text-xs"
+            icon={ArchiveArrowUp}
             onClick={() => onRestore(entry.path)}
           >
             Restore

@@ -1,3 +1,4 @@
+import { Check, Pencil, Trash, Undo2 } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { formatBytes } from '../../lib/format';
 import { useActions, useAppState } from '../../state/AppContext';
@@ -28,6 +29,7 @@ export function ItemBar() {
       </p>
       <Button
         hotkeyAction="undo"
+        icon={Undo2}
         disabled={!state.canUndo}
         onClick={() => void actions.undo()}
       >
@@ -35,6 +37,7 @@ export function ItemBar() {
       </Button>
       <Button
         hotkeyAction="edit"
+        icon={Pencil}
         disabled={!item}
         onClick={() => actions.setEditing(true)}
       >
@@ -43,6 +46,7 @@ export function ItemBar() {
       <Button
         variant="trash"
         hotkeyAction="trash"
+        icon={Trash}
         disabled={!item}
         onClick={() => void actions.sortSelected('trash')}
       >
@@ -51,6 +55,7 @@ export function ItemBar() {
       <Button
         variant="keep"
         hotkeyAction="keep"
+        icon={Check}
         disabled={!item}
         onClick={() => void actions.sortSelected('keep')}
       >
