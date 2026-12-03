@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ensureCached } from './cacheJobs';
 import { probeDurationSeconds } from './ffmpegBinary';
 import { getHeicPreviewPath } from './heic';
 import { writeTestVideo, writeTwoColourJpeg } from './mediaFixtures';
@@ -9,7 +10,44 @@ import { makeTempFolder } from './testFolders';
 import { getThumbnailPath } from './thumbnails';
 import { getPlayablePreviewPath } from './videoEditor';
 
+vi.mock('./heic', async (importOriginal) => {
+  const heic = await importOriginal<typeof import('./heic')>();
+  return { ...heic, getHeicPreviewPath: vi.fn(heic.getHeicPreviewPath) };
+});
+
+afterEach(() => {
+  vi.mocked(getHeicPreviewPath).mockReset();
+});
+
 describe('thumbnails and previews', () => {
+  it('makes thumbnails of more HEIC photos at once than there are job slots', async () => {
+    const folder = await makeTempFolder();
+    const cacheDir = path.join(folder, 'cache');
+    // No HEIC encoder is available here, so each preview is a JPEG made through the same cache job queue.
+    vi.mocked(getHeicPreviewPath).mockImplementation(
+      (mediaPath, previewCacheDir) =>
+        ensureCached(
+          previewCacheDir,
+          'heic',
+          path.basename(mediaPath),
+          'jpg',
+          (temporaryPath) => writeTwoColourJpeg(temporaryPath, 40, 20),
+        ),
+    );
+    const photos = await Promise.all(
+      [1, 2, 3, 4, 5, 6].map(async (number) => {
+        const photo = path.join(folder, `${number}.heic`);
+        await fs.writeFile(photo, '');
+        return photo;
+      }),
+    );
+
+    const thumbnails = await Promise.all(
+      photos.map((photo) => getThumbnailPath(photo, cacheDir, 'small')),
+    );
+    expect(new Set(thumbnails).size).toBe(photos.length);
+  });
+
   it('makes a photo thumbnail that honours EXIF orientation and reuses the cache', async () => {
     const folder = await makeTempFolder();
     const photo = path.join(folder, 'tall.jpg');

@@ -19,6 +19,10 @@ export async function getThumbnailPath(
 ): Promise<string> {
   const box = boxPixels[size];
   const key = await cacheKey(mediaPath, `thumb-${size}`);
+  // The HEIC preview is made before the thumbnail job starts: a job that waits for another cache job while holding a slot can leave no slot free.
+  const photoSource = isHeic(mediaPath)
+    ? await getHeicPreviewPath(mediaPath, cacheDir)
+    : mediaPath;
   return ensureCached(cacheDir, 'thumbs', key, 'jpg', async (temporaryPath) => {
     if (mediaKindForPath(mediaPath) === 'video') {
       const duration = await probeDurationSeconds(mediaPath);
@@ -37,10 +41,7 @@ export async function getThumbnailPath(
       ]);
       return;
     }
-    const source = isHeic(mediaPath)
-      ? await getHeicPreviewPath(mediaPath, cacheDir)
-      : mediaPath;
-    await sharp(source)
+    await sharp(photoSource)
       .rotate()
       .resize(box, box, { fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 80 })
