@@ -7,7 +7,7 @@ Click File > Open folder…, or press Ctrl+O, and pick another folder. To go bac
 ## Choose where kept and trashed items go
 
 1. Click File > Settings…, or press Ctrl+,.
-2. Click Choose next to Saved folder or Trash folder and pick a folder.
+2. Click Choose next to Saved folder or Trash folder and pick a folder. Saved and Trash must be two separate folders, and neither can be the folder you sort or a folder that contains it.
 
 The Saved and Trash tabs now show that folder, and new items go there. Items already in the old folder stay where they are.
 

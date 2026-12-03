@@ -1,10 +1,19 @@
 import path from 'node:path';
 import type { BucketPaths } from '../shared/ipc-contract';
 import { validateSettings, type Settings } from '../shared/settings';
-import { resolveBucketPaths } from './services/buckets';
+import {
+  assertSeparateBucketFolders,
+  resolveBucketPaths,
+} from './services/buckets';
 import { Journal } from './services/journal';
 import { withRecentFolder } from './services/recentFolders';
 import { SettingsStore } from './services/settingsStore';
+
+const folderSettingKeys: (keyof Settings)[] = [
+  'sourceFolder',
+  'savedFolder',
+  'trashFolder',
+];
 
 /** Settings, bucket folders and the services that depend on the user data folder. */
 class AppState {
@@ -49,7 +58,11 @@ class AppState {
     this.settingsListeners.push(listener);
   }
 
-  /** Opening a source folder also moves it to the top of the recent folders. */
+  /**
+   * Opening a source folder also moves it to the top of the recent folders.
+   * Throws, changing nothing, when a change to a folder would make the folders
+   * overlap as `assertSeparateBucketFolders` describes.
+   */
   async updateSettings(partial: Partial<Settings>): Promise<Settings> {
     const merged = {
       ...this.currentSettings,
@@ -62,7 +75,14 @@ class AppState {
         partial.sourceFolder,
       );
     }
-    this.currentSettings = validateSettings(merged);
+    const settings = validateSettings(merged);
+    const changesFolders = folderSettingKeys.some((key) => key in partial);
+    if (changesFolders && settings.sourceFolder) {
+      assertSeparateBucketFolders(
+        resolveBucketPaths(settings.sourceFolder, settings),
+      );
+    }
+    this.currentSettings = settings;
     await this.settingsStore.save(this.currentSettings);
     for (const listener of this.settingsListeners) {
       listener(this.currentSettings);
