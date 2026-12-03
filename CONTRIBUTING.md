@@ -32,8 +32,16 @@ Commit messages follow Conventional Commits. The details are in the Commits sect
 
 ## Release
 
-1. Set `version` in `package.json` to the new version and commit it.
-2. Create the tag `vX.Y.Z`, where `X.Y.Z` is exactly that version.
-3. Push the commit and the tag.
+Releases come from a release pull request that `.github/workflows/release.yml` keeps up to date on every push to `main`. The pull request bumps `version` in `package.json` and `package-lock.json` and adds the new section to `CHANGELOG.md`. `feat` and `fix` subjects become changelog entries and a `feat` raises the minor version, so write them for the people using the app. Commits of type `docs`, `chore`, `ci`, `test`, `refactor`, `build` and `style` are left out.
 
-Pushing a `v*` tag starts `.github/workflows/release.yml`. It fails if the tag does not match the version in `package.json`. Otherwise it runs the same checks as CI, then builds `Fotovio-Setup.exe` and publishes it to GitHub Releases. Installed copies of Fotovio check for updates every hour, so they pick up the new release within about an hour.
+To release, merge that pull request. The same workflow then:
+
+1. Creates the tag `vX.Y.Z` and a draft GitHub release with the changelog section as its notes.
+2. Runs typecheck, lint, test and test:e2e, then builds the Windows installer and uploads `Fotovio-Setup.exe`, the `.nupkg` and `RELEASES` to the draft.
+3. Makes the release public.
+
+Installed copies of Fotovio check for updates every hour, so they pick up the new release within about an hour. If a step after the tag fails, the release stays a draft. Fix the cause and re-run the failed workflow run. Assets already on the draft are kept, so delete a partly uploaded asset first.
+
+Pushes made with the workflow's token do not start CI, so the release pull request has no checks of its own. The release job runs them before publishing.
+
+Set a version by hand with a `Release-As: X.Y.Z` footer on a commit.

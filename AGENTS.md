@@ -27,7 +27,7 @@ npm run test:e2e
 
 ## Commits
 
-Conventional Commits. Write each subject so that "This commit will" followed by the text after the type prefix is a true sentence. For `feat` and `fix` commits, describe what the user sees, in the app's own words.
+Conventional Commits. Write each subject so that "This commit will" followed by the text after the type prefix is a true sentence. For `feat` and `fix` commits, describe what the user sees, in the app's own words. The subjects of `feat` and `fix` commits are copied into `CHANGELOG.md` and the release notes.
 
 ## Traps
 

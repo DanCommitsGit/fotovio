@@ -81,7 +81,7 @@ App state lives in React context with reducers. There is no external state libra
 
 ## Updates and releases
 
-Releases are built by GitHub Actions when a `v*` tag is pushed and published to GitHub Releases with Forge's GitHub publisher. The packaged app checks `update.electronjs.org` through `update-electron-app`. Only Windows installers are built.
+`.github/workflows/release.yml` runs release-please on every push to `main`. It keeps a release pull request open that bumps the version and writes `CHANGELOG.md` from Conventional Commits. Merging it creates the tag and a draft GitHub release, then a Windows job builds the installer, uploads it with Forge's GitHub publisher and makes the release public. Tagging and publishing share one workflow because tags created with the workflow token do not start other workflows. The release stays a draft until every asset is uploaded, because the packaged app checks `update.electronjs.org` through `update-electron-app`, which reads public releases. Only Windows installers are built.
 
 ## Native dependencies
 
