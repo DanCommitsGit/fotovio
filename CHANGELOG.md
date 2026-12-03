@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/DanCommitsGit/fotovio/compare/v0.2.1...v0.3.0) (2026-12-03)
+
+
+### Features
+
+* add a Check now button for updates in Settings ([649160c](https://github.com/DanCommitsGit/fotovio/commit/649160c700ed9a80b48839a7fde0e1be07e4b5ce))
+* add a File menu and a start screen that lists recent folders ([f0298cb](https://github.com/DanCommitsGit/fotovio/commit/f0298cb79feeef3fb5c22a671bcd386ee89337d7))
+* add a Remove button to recent folders that no longer exist ([014e4c3](https://github.com/DanCommitsGit/fotovio/commit/014e4c3f2cd731f9270ca7de8c68fcbde1b7228b))
+* group Settings under headings and add a Reset button to each changed key ([a293ba5](https://github.com/DanCommitsGit/fotovio/commit/a293ba5384ea99a30602c9dd5387022a593edfa0))
+* show Loading… and a short message when a grid has nothing to show ([9bb8efb](https://github.com/DanCommitsGit/fotovio/commit/9bb8efbf3d47ed201b1f98d0be46828329aa5517))
+
+
+### Bug Fixes
+
+* make dialogs taller than the window scroll instead of running off the screen ([e04a41c](https://github.com/DanCommitsGit/fotovio/commit/e04a41cccc1f3977e10d18fdcbb266adf56ad33a))
+
 ## [0.2.1](https://github.com/DanCommitsGit/fotovio/compare/v0.2.0...v0.2.1) (2026-12-03)
 
 
