@@ -39,7 +39,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="flex max-h-full w-full max-w-lg flex-col rounded-lg bg-white outline-none dark:bg-zinc-900"
+        className="flex max-h-[calc(100vh-2rem)] w-full max-w-lg flex-col rounded-lg bg-white outline-none dark:bg-zinc-900"
       >
         <h2 className="px-5 pt-4 pb-2 text-base font-semibold">{title}</h2>
         {children}
