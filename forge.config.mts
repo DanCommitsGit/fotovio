@@ -67,6 +67,8 @@ const config: ForgeConfig = {
     name: 'Fotovio',
     executableName: 'Fotovio',
     appBundleId: 'io.github.dancommitsgit.fotovio',
+    // No extension: the packager adds the one each platform needs.
+    icon: 'assets/icon',
     asar: {
       unpack: '**/node_modules/{sharp,@img,ffmpeg-static}/**',
     },
@@ -91,7 +93,11 @@ const config: ForgeConfig = {
     },
   },
   makers: [
-    new MakerSquirrel({ name: 'fotovio', setupExe: 'Fotovio-Setup.exe' }),
+    new MakerSquirrel({
+      name: 'fotovio',
+      setupExe: 'Fotovio-Setup.exe',
+      setupIcon: 'assets/icon.ico',
+    }),
     new MakerZIP({}, ['darwin']),
   ],
   publishers: [
