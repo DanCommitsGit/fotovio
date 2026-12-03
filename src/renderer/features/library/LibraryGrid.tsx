@@ -1,6 +1,11 @@
+import { GridMessage } from '../../components/GridMessage';
 import { TileGrid } from '../../components/TileGrid';
 import { useActions, useAppState } from '../../state/AppContext';
-import { getSelectedPath, getVisibleItems } from '../../state/selectors';
+import {
+  getLibraryEmptyMessage,
+  getSelectedPath,
+  getVisibleItems,
+} from '../../state/selectors';
 import { LibraryTile } from './LibraryTile';
 
 export function LibraryGrid() {
@@ -8,6 +13,9 @@ export function LibraryGrid() {
   const actions = useActions();
   const items = getVisibleItems(state);
   const selectedPath = getSelectedPath(state);
+  const emptyMessage = getLibraryEmptyMessage(state);
+
+  if (emptyMessage) return <GridMessage>{emptyMessage}</GridMessage>;
 
   return (
     <TileGrid testId="library-grid">

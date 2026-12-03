@@ -1,10 +1,16 @@
 import { Trash } from 'lucide-react';
 import type { BucketName } from '../../../shared/ipc-contract';
 import { Button } from '../../components/Button';
+import { GridMessage } from '../../components/GridMessage';
 import { TileGrid } from '../../components/TileGrid';
 import { useActions, useAppState } from '../../state/AppContext';
 import { getBucketList, getBucketSelectedPath } from '../../state/selectors';
 import { BucketTile } from './BucketTile';
+
+const emptyMessage: Record<BucketName, string> = {
+  saved: 'Nothing saved',
+  trash: 'Trash is empty',
+};
 
 export function BucketGrid({ bucket }: { bucket: BucketName }) {
   const state = useAppState();
@@ -34,18 +40,24 @@ export function BucketGrid({ bucket }: { bucket: BucketName }) {
           </Button>
         </div>
       )}
-      <TileGrid testId={`${bucket}-grid`}>
-        {entries.map((entry) => (
-          <BucketTile
-            key={entry.path}
-            entry={entry}
-            selected={entry.path === selectedPath}
-            onSelect={actions.selectBucketEntry}
-            onRestore={(path) => void actions.restore(bucket, path)}
-            onShowInFolder={(path) => void actions.revealInFolder(path)}
-          />
-        ))}
-      </TileGrid>
+      {entries.length === 0 ? (
+        <GridMessage>
+          {state.scanning ? 'Loading…' : emptyMessage[bucket]}
+        </GridMessage>
+      ) : (
+        <TileGrid testId={`${bucket}-grid`}>
+          {entries.map((entry) => (
+            <BucketTile
+              key={entry.path}
+              entry={entry}
+              selected={entry.path === selectedPath}
+              onSelect={actions.selectBucketEntry}
+              onRestore={(path) => void actions.restore(bucket, path)}
+              onShowInFolder={(path) => void actions.revealInFolder(path)}
+            />
+          ))}
+        </TileGrid>
+      )}
     </>
   );
 }

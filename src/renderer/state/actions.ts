@@ -62,6 +62,7 @@ export function createActions(
   }
 
   async function refresh() {
+    dispatch({ type: 'scanningChanged', scanning: true });
     try {
       const [scan, saved, trash] = await Promise.all([
         api.library.scan(),
@@ -78,6 +79,8 @@ export function createActions(
       await refreshCanUndo();
     } catch (error) {
       reportError(error);
+    } finally {
+      dispatch({ type: 'scanningChanged', scanning: false });
     }
   }
 

@@ -79,6 +79,21 @@ export function getBucketSelectedPath(
   return isSelectable ? state.bucketSelectedPath : (entries[0]?.path ?? null);
 }
 
+const noItemsOfKind: Record<MediaFilter, string> = {
+  photos: 'No photos',
+  videos: 'No videos',
+  all: 'No photos or videos',
+};
+
+/** What the library grid says instead of tiles, or null when it has tiles to show. */
+export function getLibraryEmptyMessage(state: AppState): string | null {
+  if (!state.settings || getVisibleItems(state).length > 0) return null;
+  if (state.scanning && state.items.length === 0) return 'Loading…';
+  if (state.items.length > 0) return noItemsOfKind[state.settings.mediaFilter];
+  const hasSortedItems = state.counts.saved + state.counts.trash > 0;
+  return hasSortedItems ? 'All sorted' : 'No photos or videos';
+}
+
 /** Library items left after the filter, not counting ones animating out. */
 export function getRemainingCount(state: AppState): number {
   return getNavigableItems(state).length;

@@ -19,6 +19,8 @@ export interface TrashConfirmation {
 export interface AppState {
   settings: Settings | null;
   buckets: BucketPaths | null;
+  /** True while the source folder is being scanned. */
+  scanning: boolean;
   /** Every scanned item, before the filter and sort order are applied. */
   items: MediaItem[];
   bucketEntries: Record<BucketName, BucketEntry[]>;
@@ -48,6 +50,7 @@ export type Action =
       saved: BucketEntry[];
       trash: BucketEntry[];
     }
+  | { type: 'scanningChanged'; scanning: boolean }
   | { type: 'bucketLoaded'; bucket: BucketName; entries: BucketEntry[] }
   | { type: 'tabChanged'; tab: Tab }
   | { type: 'selected'; path: string | null }

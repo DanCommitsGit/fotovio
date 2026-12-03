@@ -3,6 +3,7 @@ import type { Action, AppState } from './types';
 export const initialState: AppState = {
   settings: null,
   buckets: null,
+  scanning: false,
   items: [],
   bucketEntries: { saved: [], trash: [] },
   counts: { saved: 0, trash: 0 },
@@ -32,6 +33,8 @@ export function reducer(state: AppState, action: Action): AppState {
         counts: { saved: action.saved.length, trash: action.trash.length },
         leaving: {},
       };
+    case 'scanningChanged':
+      return { ...state, scanning: action.scanning };
     case 'bucketLoaded':
       return {
         ...state,
