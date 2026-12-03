@@ -2,16 +2,16 @@
 
 ## Fotovio Saved and Fotovio Trash
 
-For a source folder named `Photos`, the default folders are created beside it:
+For a source folder named `Photos`, the default folders are created inside it:
 
-| Source folder        | Saved folder                | Trash folder                |
-| -------------------- | --------------------------- | --------------------------- |
-| `D:\Pictures\Photos` | `D:\Pictures\Fotovio Saved` | `D:\Pictures\Fotovio Trash` |
-| `D:\`                | `D:\Fotovio Saved`          | `D:\Fotovio Trash`          |
+| Source folder        | Saved folder                       | Trash folder                       |
+| -------------------- | ---------------------------------- | ---------------------------------- |
+| `D:\Pictures\Photos` | `D:\Pictures\Photos\Fotovio Saved` | `D:\Pictures\Photos\Fotovio Trash` |
+| `D:\`                | `D:\Fotovio Saved`                 | `D:\Fotovio Trash`                 |
 
-A drive root has no folder beside it, so the two folders are created inside it. Fotovio creates each folder when the first file is moved into it.
+Fotovio creates each folder when the first file is moved into it.
 
-A sorted file keeps its path relative to the source folder, so `D:\Pictures\Photos\2024\a.jpg` becomes `D:\Pictures\Fotovio Saved\2024\a.jpg`. Both folders are skipped when the source folder is scanned. To use other folders, see [Change folders](../how-to/change-folders.md).
+A sorted file keeps its path relative to the source folder, so `D:\Pictures\Photos\2024\a.jpg` becomes `D:\Pictures\Photos\Fotovio Saved\2024\a.jpg`. Both folders are skipped when the source folder is scanned. To use other folders, see [Change folders](../how-to/change-folders.md).
 
 ## Fotovio's own files
 

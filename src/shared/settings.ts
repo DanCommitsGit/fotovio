@@ -8,9 +8,9 @@ export type SelectionAfterSort = 'next' | 'sameDirection';
 
 export interface Settings {
   sourceFolder: string | null;
-  /** null means the default folder next to the source folder. */
+  /** null means the default folder inside the source folder. */
   savedFolder: string | null;
-  /** null means the default folder next to the source folder. */
+  /** null means the default folder inside the source folder. */
   trashFolder: string | null;
   includeSubfolders: boolean;
   mediaFilter: MediaFilter;

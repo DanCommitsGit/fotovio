@@ -13,7 +13,7 @@ Fotovio works with three folders.
 - Fotovio Saved holds the items you keep.
 - Fotovio Trash holds the items you trash.
 
-By default, Fotovio Saved and Fotovio Trash are created next to the source folder. If the source folder is a drive root, they are created inside it. A sorted item keeps its subfolder path, so `Photos\2024\a.jpg` becomes `Fotovio Saved\2024\a.jpg`.
+By default, Fotovio Saved and Fotovio Trash are created inside the source folder. A sorted item keeps its subfolder path, so `Photos\2024\a.jpg` becomes `Fotovio Saved\2024\a.jpg`.
 
 Nothing is deleted when you trash an item. Items leave Fotovio Trash only when you choose Move to system trash on the Trash tab, which sends them to the Windows Recycle Bin.
 

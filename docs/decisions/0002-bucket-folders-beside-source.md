@@ -1,5 +1,7 @@
 # 0002: Bucket folders beside the source folder
 
+Superseded by [0007](0007-bucket-folders-inside-source.md).
+
 ## Context
 
 Sorted files need somewhere to go. Moving them into subfolders of the source folder would mix sorted and unsorted files, and would mix sorted and unsorted files in one folder. A fixed folder in the user's profile would put the files far from where they came from, on another drive.

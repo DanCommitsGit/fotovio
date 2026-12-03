@@ -36,9 +36,9 @@ The renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sand
 
 ## Buckets
 
-For a source folder `Photos`, the default buckets are the sibling folders `Fotovio Saved` and `Fotovio Trash` next to it. If the source folder is a drive root, the buckets go inside it. Either bucket can be set to any folder in settings. The scanner always skips both bucket folders.
+For a source folder `Photos`, the default buckets are the folders `Photos/Fotovio Saved` and `Photos/Fotovio Trash` inside it. Either bucket can be set to any folder in settings. The scanner always skips both bucket folders.
 
-A file moved to a bucket keeps its path relative to the source folder, so `Photos/2024/a.jpg` goes to `Fotovio Saved/2024/a.jpg`.
+A file moved to a bucket keeps its path relative to the source folder, so `Photos/2024/a.jpg` goes to `Photos/Fotovio Saved/2024/a.jpg`.
 
 ## Moving files safely
 

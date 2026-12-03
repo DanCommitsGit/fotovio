@@ -36,8 +36,8 @@ export async function createWorkspace(): Promise<Workspace> {
   return {
     rootDirectory,
     sourceFolder,
-    savedFolder: path.join(rootDirectory, 'Fotovio Saved'),
-    trashFolder: path.join(rootDirectory, 'Fotovio Trash'),
+    savedFolder: path.join(sourceFolder, 'Fotovio Saved'),
+    trashFolder: path.join(sourceFolder, 'Fotovio Trash'),
     userDataDirectory,
     remove: () => fs.rm(rootDirectory, { recursive: true, force: true }),
   };

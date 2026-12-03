@@ -14,7 +14,7 @@ Pick a folder with a few photos or videos in it. A copy of a real folder works w
 
 3. Press Space, or double-click the tile, to open it large. A filmstrip of neighbouring items runs along the bottom. Use the left and right arrow keys to move through them.
 
-4. Press Enter to keep the item. The next item appears, and the file moves to a folder named Fotovio Saved, next to the folder you chose.
+4. Press Enter to keep the item. The next item appears, and the file moves to a folder named Fotovio Saved, inside the folder you chose.
 
 5. Press Delete to trash the item. The file moves to a folder named Fotovio Trash.
 
@@ -26,7 +26,7 @@ Pick a folder with a few photos or videos in it. A copy of a real folder works w
 
 ## What has happened to your files
 
-Open the folder you chose in File Explorer. The kept and trashed files are in `Fotovio Saved` and `Fotovio Trash`, beside it. Nothing has been deleted. To remove trashed files for good, see [Empty the trash](../how-to/empty-the-trash.md).
+Open the folder you chose in File Explorer. The kept and trashed files are in `Fotovio Saved` and `Fotovio Trash`, inside it. Nothing has been deleted. To remove trashed files for good, see [Empty the trash](../how-to/empty-the-trash.md).
 
 ## Next
 

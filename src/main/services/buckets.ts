@@ -10,16 +10,13 @@ export function resolveBucketPaths(
   settings: Pick<Settings, 'savedFolder' | 'trashFolder'>,
 ): BucketPaths {
   const source = path.resolve(sourceFolder);
-  const parent = path.dirname(source);
-  // A drive or filesystem root has no sibling location.
-  const bucketParent = parent === source ? source : parent;
   return {
     source,
     saved: settings.savedFolder
       ? path.resolve(settings.savedFolder)
-      : path.join(bucketParent, defaultSavedFolderName),
+      : path.join(source, defaultSavedFolderName),
     trash: settings.trashFolder
       ? path.resolve(settings.trashFolder)
-      : path.join(bucketParent, defaultTrashFolderName),
+      : path.join(source, defaultTrashFolderName),
   };
 }

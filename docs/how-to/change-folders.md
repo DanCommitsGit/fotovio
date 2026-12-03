@@ -2,7 +2,7 @@
 
 ## Sort a different folder
 
-Click the folder name at the left of the top bar, or click Choose next to Folder in Settings, and pick another folder. The grid shows the new folder's items. Fotovio Saved and Fotovio Trash are looked up again beside the new folder, unless you chose other folders for them.
+Click the folder name at the left of the top bar, or click Choose next to Folder in Settings, and pick another folder. The grid shows the new folder's items. Fotovio Saved and Fotovio Trash are looked up again inside the new folder, unless you chose other folders for them.
 
 ## Choose where kept and trashed items go
 
@@ -13,6 +13,6 @@ The Saved and Trash tabs now show that folder, and new items go there. Items alr
 
 ## Go back to the default folders
 
-Click Reset next to Saved folder or Trash folder. The folder returns to Fotovio Saved or Fotovio Trash beside the source folder. Reset only appears for a folder you changed.
+Click Reset next to Saved folder or Trash folder. The folder returns to Fotovio Saved or Fotovio Trash inside the source folder. Reset only appears for a folder you changed.
 
 See [File locations](../reference/file-locations.md) for where the default folders are created.
