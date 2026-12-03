@@ -22,6 +22,7 @@ import {
 import { listRecentFolders } from './services/recentFolders';
 import { emptyToSystemTrash } from './services/systemTrash';
 import { getPlayablePreviewPath, trimVideo } from './services/videoEditor';
+import { canCheckForUpdates, checkForUpdatesNow } from './updater';
 
 function assertString(value: unknown): asserts value is string {
   if (typeof value !== 'string' || value === '') {
@@ -164,4 +165,6 @@ export function registerIpcHandlers(): void {
     },
   );
   ipcMain.handle(IpcChannel.appGetVersion, () => app.getVersion());
+  ipcMain.handle(IpcChannel.appCanCheckForUpdates, () => canCheckForUpdates());
+  ipcMain.handle(IpcChannel.appCheckForUpdates, () => checkForUpdatesNow());
 }

@@ -85,6 +85,9 @@ export interface EmptyTrashResult {
 
 export type BucketName = 'saved' | 'trash';
 
+/** `downloading`: a newer version was found and is downloading in the background. */
+export type UpdateCheckResult = 'upToDate' | 'downloading';
+
 export const IpcChannel = {
   settingsGet: 'settings:get',
   settingsUpdate: 'settings:update',
@@ -105,6 +108,8 @@ export const IpcChannel = {
   mediaPreparePreview: 'media:prepare-preview',
   shellRevealInFolder: 'shell:reveal-in-folder',
   appGetVersion: 'app:get-version',
+  appCanCheckForUpdates: 'app:can-check-for-updates',
+  appCheckForUpdates: 'app:check-for-updates',
   menuCommand: 'menu:command',
 } as const;
 
@@ -159,6 +164,9 @@ export interface FotovioApi {
   };
   app: {
     getVersion(): Promise<string>;
+    /** False in development builds and on platforms that cannot be updated. */
+    canCheckForUpdates(): Promise<boolean>;
+    checkForUpdates(): Promise<UpdateCheckResult>;
   };
   menu: {
     /** Calls back when a File menu item is chosen. Returns a function that stops listening. */

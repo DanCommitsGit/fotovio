@@ -11,6 +11,7 @@ import { useActions, useAppState, useSettings } from '../../state/AppContext';
 import { ToggleRow, SelectRow } from './Controls';
 import { FolderRow } from './FolderRow';
 import { HotkeyEditor } from './HotkeyEditor';
+import { UpdateRow } from './UpdateRow';
 
 const sortOptions: { value: SortOrder; label: string }[] = [
   { value: 'name', label: 'Name' },
@@ -128,11 +129,7 @@ export function SettingsDialog() {
           checked={settings.confirmEmptyTrash}
           onChange={(confirmEmptyTrash) => void update({ confirmEmptyTrash })}
         />
-        <ToggleRow
-          label="Check for updates"
-          checked={settings.checkForUpdates}
-          onChange={(checkForUpdates) => void update({ checkForUpdates })}
-        />
+        <UpdateRow />
         <div className="mt-3">
           <HotkeyEditor />
         </div>

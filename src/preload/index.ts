@@ -56,6 +56,9 @@ const api: FotovioApi = {
   },
   app: {
     getVersion: () => ipcRenderer.invoke(IpcChannel.appGetVersion),
+    canCheckForUpdates: () =>
+      ipcRenderer.invoke(IpcChannel.appCanCheckForUpdates),
+    checkForUpdates: () => ipcRenderer.invoke(IpcChannel.appCheckForUpdates),
   },
   menu: {
     onCommand: (callback) => {

@@ -37,6 +37,7 @@ Fotovio is a fast, keyboard-first sorting tool. The media is the focus and the c
 - On/off settings are checkboxes. Choices of up to three options are segmented controls, and longer ones are dropdowns.
 - A folder's full path sits on its own line under its name.
 - A changed key has a Reset button beside it. A key conflict shows under the key being changed.
+- "Check for updates" has a Check now button. While it checks, the button reads "Checking…". Afterwards a line beside it reads "Up to date", "Downloading update…" or "Couldn't check". Changing the checkbox shows "Takes effect after restart". The button is greyed out in development builds and outside Windows.
 
 ## Tooltips
 

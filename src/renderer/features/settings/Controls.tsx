@@ -1,24 +1,28 @@
 import { focusRingClasses } from '../../components/Button';
 import { SettingRow } from './SettingRow';
 
-export function ToggleRow({
-  label,
-  checked,
-  onChange,
-}: {
+interface CheckboxProps {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
-}) {
+}
+
+export function Checkbox({ label, checked, onChange }: CheckboxProps) {
   return (
-    <SettingRow label={label}>
-      <input
-        type="checkbox"
-        aria-label={label}
-        checked={checked}
-        className={`h-4 w-4 accent-sky-500 ${focusRingClasses}`}
-        onChange={(event) => onChange(event.target.checked)}
-      />
+    <input
+      type="checkbox"
+      aria-label={label}
+      checked={checked}
+      className={`h-4 w-4 accent-sky-500 ${focusRingClasses}`}
+      onChange={(event) => onChange(event.target.checked)}
+    />
+  );
+}
+
+export function ToggleRow(props: CheckboxProps) {
+  return (
+    <SettingRow label={props.label}>
+      <Checkbox {...props} />
     </SettingRow>
   );
 }
